@@ -302,8 +302,8 @@ const DETAILS = {
     try {
       await navigator.clipboard.writeText(email);
       const orig = copyBtn.textContent;
-      copyBtn.textContent = 'Email copied';
-      setTimeout(() => (copyBtn.textContent = orig), 2200);
+      copyBtn.textContent = `Copied: ${email}`;
+      setTimeout(() => (copyBtn.textContent = orig), 2600);
     } catch {
       window.location.href = `mailto:${email}`;
     }

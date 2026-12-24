@@ -311,17 +311,15 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .dock__item:hover .dock__tip { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* ----------------------------------------------------------- Straightforward Footer */
-.foot { padding: 26px 0 24px; background: var(--bg); }
-.foot__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-.foot__h { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
-.foot__sub { margin: 2px 0 0; font-size: 14.5px; color: var(--muted); }
-.foot__links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.foot__bot {
-  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  font-size: 12.5px; color: var(--muted);
+/* ----------------------------------------------------------- Minimal Single-Row Footer */
+.foot { padding: 18px 0 22px; background: var(--bg); border-top: 1px solid var(--line); }
+.foot__bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
+  font-size: 13px; color: var(--muted);
 }
+.foot__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.foot__meta a { color: var(--ink-soft); transition: color 0.16s ease; }
+.foot__meta a:hover { color: var(--ink); }
 
 /* ----------------------------------------------------------- Apple Detail Sheet */
 .sheet-backdrop {
