@@ -1,4 +1,4 @@
-/* khanmlee.com — Scroll-Scrubbed Track Record Motion, Spring 3D Portrait & Interactive Demos */
+/* khanmlee.com — Scroll-Driven Money Tickers, Compute Reduction, Flight Arc & Interactive Demos */
 const DETAILS = {
   'car-garage': {
     tag: 'Web, Native Swift iOS, Multimodal Bot',
@@ -100,12 +100,12 @@ const init = () => {
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const hasGsap = typeof window.gsap !== 'undefined';
 
-  // 1. GSAP Kinetic Counters + True Scroll-Scrubbed Track Record & Build Motion
+  // 1. GSAP Kinetic Counters + Bespoke Scroll-Scrubbed Money, Compute, Speed & Arc Animations
   if (hasGsap && !reduced) {
     const { gsap, ScrollTrigger } = window;
     if (ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
-    // Smooth tabular number count-up on hero metrics
+    // Hero kinetic tabular counters
     document.querySelectorAll('[data-count-to]').forEach((el) => {
       const target = parseFloat(el.dataset.countTo);
       const prefix = el.dataset.prefix || '';
@@ -116,64 +116,115 @@ const init = () => {
         duration: 0.85,
         delay: 0.1,
         ease: 'power2.out',
-        onUpdate: () => {
-          el.textContent = `${prefix}${Math.round(obj.val)}${suffix}`;
-        },
-        onComplete: () => {
-          el.textContent = `${prefix}${target}${suffix}`;
-        },
+        onUpdate: () => { el.textContent = `${prefix}${Math.round(obj.val)}${suffix}`; },
+        onComplete: () => { el.textContent = `${prefix}${target}${suffix}`; },
       });
     });
 
     if (ScrollTrigger) {
-      // A. Hero portrait 2-layer scroll parallax (bust glides faster than studio orb)
+      // A. Hero portrait 2-layer scroll parallax
       const stage = document.getElementById('avatar-stage');
       const orb = document.getElementById('avatar-orb');
       if (stage && orb) {
         gsap.to(stage, {
-          y: -26,
-          scale: 0.94,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.55,
-          },
+          y: -26, scale: 0.94, ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.55 },
         });
         gsap.to(orb, {
-          y: 12,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.55,
-          },
+          y: 12, ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.55 },
         });
       }
 
-      // B. Scroll-scrubbed accomplishment bars (Snowflake −80%, FedEx −91%, Redfin 12d→2d, AP −90%, CVE $2.4M/$7M, Grade 71.6→87.5)
-      document.querySelectorAll('[data-scrub-scale]').forEach((bar) => {
-        const [fromVal, toVal] = bar.dataset.scrubScale.split(',').map(Number);
-        const card = bar.closest('.imp-card, .tile') || bar;
+      // B. Scroll-scrubbed rolling dollar & speed tickers ($180k->$17k, 12d->2d, $1M->$4M, $0->$10M+, $0.4M->$2.4M, +$1.65M/mo, 71.6->87.5)
+      document.querySelectorAll('[data-scrub-num]').forEach((el) => {
+        const [fromStr, toStr, prefix = '', decimalsStr = '', suffix = ''] = el.dataset.scrubNum.split(',');
+        const fromVal = parseFloat(fromStr);
+        const toVal = parseFloat(toStr);
+        const decimals = decimalsStr ? parseInt(decimalsStr, 10) : 0;
+        const card = el.closest('.imp-card, .tile') || el;
+        const state = { val: fromVal };
+        gsap.to(state, {
+          val: toVal,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 96%',
+            end: card.classList.contains('imp-card') ? 'top 56%' : 'top 48%',
+            scrub: 0.45,
+          },
+          onUpdate: () => {
+            const formatted = decimals > 0 ? state.val.toFixed(decimals) : Math.round(state.val);
+            el.textContent = `${prefix}${formatted}${suffix}`;
+          },
+        });
+      });
+
+      // C. Rocket 5-to-1 Snowflake Compute Dollar Blocks (4 blocks lift & fade out as you scroll!)
+      document.querySelectorAll('[data-scrub-blocks]').forEach((row) => {
+        const drops = row.querySelectorAll('.cblock--drop');
+        const card = row.closest('.imp-card') || row;
         gsap.fromTo(
-          bar,
-          { scaleX: fromVal },
+          drops,
+          { opacity: 0.95, y: 0, scale: 1 },
           {
-            scaleX: toVal,
+            opacity: 0.2,
+            y: -7,
+            scale: 0.88,
+            stagger: 0.08,
             ease: 'none',
             scrollTrigger: {
               trigger: card,
-              start: 'top 92%',
-              end: 'top 42%',
-              scrub: 0.55,
+              start: 'top 96%',
+              end: 'top 56%',
+              scrub: 0.45,
             },
           }
         );
       });
 
-      // C. Scroll-scrubbed SVG stroke draws (Delta $10M+ BCG arc & 15-Year Health −33 lb curve)
+      // D. Redfin 12-day -> 2-day calendar dot fade-out as you scroll
+      document.querySelectorAll('[data-scrub-dots]').forEach((grid) => {
+        const fades = grid.querySelectorAll('.ddot--fade');
+        const card = grid.closest('.imp-card') || grid;
+        gsap.fromTo(
+          fades,
+          { opacity: 0.9, scale: 1 },
+          {
+            opacity: 0.2,
+            scale: 0.72,
+            stagger: 0.04,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 96%',
+              end: 'top 56%',
+              scrub: 0.45,
+            },
+          }
+        );
+      });
+
+      // E. CVE Rising 6x Vertical Money Column ($2.4M rises tall above 3 small prior years!)
+      document.querySelectorAll('[data-scrub-col]').forEach((col) => {
+        const card = col.closest('.imp-card') || col;
+        gsap.fromTo(
+          col,
+          { scaleY: 0.18 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 96%',
+              end: 'top 56%',
+              scrub: 0.45,
+            },
+          }
+        );
+      });
+
+      // F. Scroll-scrubbed SVG stroke draws (FedEx cost cliff, Redfin +40% YoY curve, Delta $10M+ arc, Grade climb, 15-yr Health curve)
       document.querySelectorAll('[data-scrub-stroke]').forEach((path) => {
         const len = typeof path.getTotalLength === 'function' ? path.getTotalLength() : 320;
         const card = path.closest('.imp-card, .tile') || path;
@@ -184,17 +235,17 @@ const init = () => {
           scrollTrigger: {
             trigger: card,
             start: 'top 92%',
-            end: 'top 40%',
+            end: 'top 42%',
             scrub: 0.55,
           },
         });
       });
 
-      // D. Scroll-scrubbed subtle lift on Track Record cards & Build tiles (always visible, tactile kinetic flow)
+      // G. Subtle scroll-scrubbed kinetic lift on Track Record cards & Build tiles
       document.querySelectorAll('.imp-card, [data-motion-card]').forEach((card, idx) => {
         gsap.fromTo(
           card,
-          { y: 22 + (idx % 2) * 10 },
+          { y: 20 + (idx % 2) * 10 },
           {
             y: 0,
             ease: 'none',
@@ -208,7 +259,7 @@ const init = () => {
         );
       });
 
-      // E. Scroll-scrubbed staggered depth on Off the Clock photos
+      // H. Off the Clock 3-photo opposing vertical parallax
       document.querySelectorAll('[data-parallax-y]').forEach((img) => {
         const dy = parseFloat(img.dataset.parallaxY) || 10;
         gsap.fromTo(
@@ -227,12 +278,6 @@ const init = () => {
         );
       });
     }
-  } else {
-    // Reduced motion / no-GSAP final achieved bar states immediately
-    document.querySelectorAll('[data-scrub-scale]').forEach((bar) => {
-      const [, toVal] = bar.dataset.scrubScale.split(',').map(Number);
-      bar.style.transform = `scaleX(${toVal})`;
-    });
   }
 
   // 2. Spring-Smoothed 2-Layer 3D Portrait Parallax (gsap.quickTo)
@@ -262,7 +307,7 @@ const init = () => {
     });
   }
 
-  // 3. Scroll Progress Bar + Viewport-Aware Animation Gating
+  // 3. Scroll Progress Bar + Viewport-Aware Loop Gating
   const progressBar = document.querySelector('.scroll-progress');
   let scrollTick = false;
   const updateScroll = () => {
@@ -309,23 +354,18 @@ const init = () => {
   const otdTabs = [...document.querySelectorAll('[data-otd-mode]')];
   const otdLabel = document.getElementById('otd-label');
   const otdTotal = document.getElementById('otd-total');
-  const otdBar = document.getElementById('otd-bar-base');
   const otdSubA = document.getElementById('otd-sub-a');
   const otdSubB = document.getElementById('otd-sub-b');
   const otdModes = {
     otd: {
       label: 'True Out-the-Door',
       total: '$36,842',
-      scale: 'scaleX(0.928)',
-      color: 'var(--ink)',
       subA: 'Vehicle $34,200',
       subB: 'Tax & fees $2,642',
     },
     sale: {
       label: 'Target Sale Price',
       total: '$34,200',
-      scale: 'scaleX(0.84)',
-      color: 'var(--green)',
       subA: 'Budget $36,842 OTD',
       subB: 'TX 6.25% + $495 doc',
     },
@@ -341,10 +381,6 @@ const init = () => {
         setTimeout(() => {
           otdTotal.textContent = mode.total;
           if (otdLabel) otdLabel.textContent = mode.label;
-          if (otdBar) {
-            otdBar.style.transform = mode.scale;
-            otdBar.style.backgroundColor = mode.color;
-          }
           if (otdSubA) otdSubA.textContent = mode.subA;
           if (otdSubB) otdSubB.textContent = mode.subB;
           otdTotal.classList.remove('is-swapping');
@@ -353,7 +389,7 @@ const init = () => {
     });
   });
 
-  // 6. Stack Dock Instant Subsequent Tooltips (emil-design-eng)
+  // 6. Stack Dock Instant Subsequent Tooltips
   const dock = document.getElementById('stack-dock');
   if (dock && finePointer) {
     let warmTimer = null;

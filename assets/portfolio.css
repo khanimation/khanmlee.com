@@ -1,4 +1,4 @@
-/* khanmlee.com — Scroll-Driven Executive Motion & Apple Minimalism
+/* khanmlee.com — Bespoke Money, Speed & AI Motion Showcase
    Crafted with gsap-web (ScrollTrigger scrub + quickTo), emil-design-eng, gestures, and hallmark floor */
 
 :root {
@@ -18,8 +18,9 @@
   --green-soft: #e8f5ee;
   --green-bright: #198749;
   --green-glow: #5ee39a;
+  --ink-dark-panel: rgba(255, 255, 255, 0.06);
   --ink-dark-muted: rgba(255, 255, 255, 0.68);
-  --ink-dark-line: rgba(255, 255, 255, 0.14);
+  --ink-dark-line: rgba(255, 255, 255, 0.13);
   --ink-dark-chip: rgba(255, 255, 255, 0.1);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -101,16 +102,14 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.72fr);
   align-items: center; gap: 36px;
 }
-.hero__role {
-  margin: 0; font-size: 14.5px; font-weight: 500; letter-spacing: -0.015em; color: var(--muted);
-}
+.hero__role { margin: 0; font-size: 14.5px; font-weight: 500; letter-spacing: -0.015em; color: var(--muted); }
 .hero__title {
   margin: 6px 0 0; font-size: clamp(32px, 4.7vw, 58px); line-height: 1.05;
   font-weight: 600; letter-spacing: -0.036em; color: var(--ink);
   text-wrap: balance; overflow-wrap: break-word; min-width: 0;
 }
 .hero__sub {
-  margin: 8px 0 0; font-size: 17px; line-height: 1.44; letter-spacing: -0.018em;
+  margin: 8px 0 0; font-size: 18px; line-height: 1.4; letter-spacing: -0.018em;
   color: var(--ink-soft); max-width: 44ch; text-wrap: pretty;
 }
 .hero__actions { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -126,7 +125,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .metric dt { font-size: 12.5px; color: var(--muted); letter-spacing: -0.01em; }
 
-/* GPU Hero Entrance (immediately legible from frame 0) */
 @keyframes heroRise {
   from { opacity: 0.28; transform: translate3d(0, 8px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -138,7 +136,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .hero__copy [data-hero-in]:nth-child(5) { animation-delay: 120ms; }
 .avatar-wrap[data-hero-in] { animation-delay: 45ms; }
 
-/* Signature Top Portrait */
 .avatar-wrap { display: grid; place-items: center; perspective: 900px; padding: 4px 0; }
 .avatar-stage {
   position: relative; width: min(100%, 268px); aspect-ratio: 1 / 1;
@@ -154,7 +151,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 @keyframes ringSpin { to { transform: translate(-50%, -50%) translateZ(-6px) rotate(360deg); } }
 
-/* Pixel-locked to images/khan-emoji-bust.png (orb center 50%, 55.5%, diameter 78%) */
 .avatar-orb {
   position: absolute; left: 50%; top: 55.5%; width: 78%; height: 78%;
   transform: translate(-50%, -50%) translateZ(0px);
@@ -182,7 +178,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   .hero__grid { grid-template-columns: 1fr; gap: 14px; text-align: center; }
   .avatar-wrap { order: -1; justify-items: center; }
   .avatar-stage { width: 162px; }
-  .hero__sub { margin-inline: auto; font-size: 16px; }
+  .hero__sub { margin-inline: auto; font-size: 16.5px; }
   .hero__actions { justify-content: center; }
   .hero__metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -204,49 +200,32 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .sec__note { margin: 0; font-size: 14px; color: var(--muted); }
 
-/* ----------------------------------------------------------- Scroll-Driven Track Record Cards */
+/* ----------------------------------------------------------- Bespoke Track Record Visual Stories */
 .impact-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
   align-items: start;
 }
-@media (max-width: 820px) { .impact-grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .impact-grid { grid-template-columns: 1fr; } }
 
 .imp-card {
   border-radius: 20px; background: var(--bg);
   box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card);
   overflow: hidden;
-  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  transition: box-shadow 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .imp-card:hover { box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-lift); }
 }
 .imp-card--flagship {
   background: var(--ink); color: var(--bg);
   box-shadow: 0 20px 44px -22px rgba(29, 29, 31, 0.45);
-}
-.imp-card--flagship .imp-card__co,
-.imp-card--flagship .vbar__meta strong,
-.imp-card--flagship .imp-bullets b { color: var(--bg); }
-.imp-card--flagship .imp-card__role,
-.imp-card--flagship .imp-date,
-.imp-card--flagship .vbar__meta,
-.imp-card--flagship .imp-bullets { color: var(--ink-dark-muted); }
-.imp-card--flagship .vbar__meta strong.is-green { color: var(--green-glow); }
-.imp-card--flagship .imp-badge { background: var(--bg); color: var(--ink); }
-.imp-card--flagship .imp-plus { background: var(--ink-dark-chip); color: var(--bg); }
-.imp-card--flagship[data-open="true"] .imp-plus { background: var(--bg); color: var(--ink); }
-.imp-card--flagship .vbar__track { background: var(--ink-dark-chip); }
-.imp-card--flagship .vbar__ghost { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 6px, transparent 6px 12px); }
-.imp-card--flagship .vbar__fill--ink { background: var(--bg); }
-.imp-card--flagship .vbar__fill--green { background: var(--green-glow); }
-.imp-card--flagship .imp-chips span { background: var(--ink-dark-chip); color: var(--bg); }
-.imp-card--flagship .imp-bullets { border-top-color: var(--ink-dark-line); }
-@media (hover: hover) and (pointer: fine) {
-  .imp-card:hover { box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-lift); }
 }
 .imp-card__trigger {
   width: 100%; padding: 18px 20px; text-align: left;
   display: flex; flex-direction: column; gap: 14px;
 }
 .imp-card__top {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
 }
 .imp-card__co { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); line-height: 1.2; }
 .imp-card__role { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
@@ -254,10 +233,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .imp-badge {
   padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--bg);
   font-size: 11.5px; font-weight: 500; white-space: nowrap;
-}
-@media (max-width: 480px) {
-  .imp-card__top { flex-wrap: wrap; }
-  .imp-badge { font-size: 11px; padding: 3px 8px; }
 }
 .imp-date { font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
 .imp-plus {
@@ -267,38 +242,119 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .imp-card[data-open="true"] .imp-plus { transform: rotate(45deg); background: var(--ink); color: var(--bg); }
 
-/* Animated Accomplishment Bars */
-.imp-viz { display: flex; flex-direction: column; gap: 10px; }
-.vbar { display: flex; flex-direction: column; gap: 5px; }
-.vbar__meta {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
-  font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums;
-}
-.vbar__meta strong { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
-.vbar__meta strong.is-green { color: var(--green); }
-.vbar__track {
-  position: relative; height: 9px; border-radius: 999px; background: var(--surface); overflow: hidden;
-}
-.vbar__ghost {
-  position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(29, 29, 31, 0.06) 0 6px, transparent 6px 12px);
-}
-.vbar__fill {
-  position: relative; height: 100%; width: 100%; border-radius: 999px;
-  transform-origin: 0 50%; will-change: transform;
-}
-.vbar__fill--ink { background: var(--ink); }
-.vbar__fill--green { background: var(--green-bright); }
+.imp-card--flagship .imp-card__co,
+.imp-card--flagship .imp-bullets b { color: var(--bg); }
+.imp-card--flagship .imp-card__role,
+.imp-card--flagship .imp-date,
+.imp-card--flagship .imp-bullets { color: var(--ink-dark-muted); }
+.imp-card--flagship .imp-badge { background: var(--bg); color: var(--ink); }
+.imp-card--flagship .imp-plus { background: var(--ink-dark-chip); color: var(--bg); }
+.imp-card--flagship[data-open="true"] .imp-plus { background: var(--bg); color: var(--ink); }
+.imp-card--flagship .imp-chips span { background: var(--ink-dark-chip); color: var(--bg); }
+.imp-card--flagship .imp-bullets { border-top-color: var(--ink-dark-line); }
 
-/* Delta BCG Flight Efficiency Arc */
-.imp-viz--delta { gap: 8px; }
-.delta-num { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.delta-num strong { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; color: var(--green); font-variant-numeric: tabular-nums; }
-.delta-num span { font-size: 13px; color: var(--ink-soft); }
-.delta-svg { width: 100%; height: 58px; overflow: visible; }
+@media (max-width: 480px) {
+  .imp-card__top { flex-wrap: wrap; }
+  .imp-badge { font-size: 11px; padding: 3px 8px; }
+}
+
+/* Split Micro-Visual Panels Inside Track Record Cards */
+.viz-split {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+@media (max-width: 460px) { .viz-split { grid-template-columns: 1fr; } }
+
+.viz-panel {
+  padding: 12px 14px; border-radius: 14px; background: var(--surface);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  min-height: 114px;
+}
+.viz-panel--dark {
+  background: var(--ink-dark-panel); box-shadow: inset 0 0 0 1px var(--ink-dark-line);
+}
+.viz-panel--wide { min-height: 114px; }
+
+.viz-panel__head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 12px; font-weight: 500; color: var(--muted);
+}
+.viz-panel--dark .viz-panel__head { color: var(--ink-dark-muted); }
+
+.viz-tag {
+  padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  background: var(--bg); color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.viz-tag--green { background: var(--green-soft); color: var(--green); }
+.viz-tag--glow { background: rgba(94, 227, 154, 0.16); color: var(--green-glow); }
+.viz-tag--light { background: var(--ink-dark-chip); color: var(--bg); }
+
+/* Money Drop / Rolling Ticker */
+.money-drop {
+  display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums;
+}
+.money-old { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: line-through; opacity: 0.75; }
+.viz-panel--dark .money-old { color: var(--ink-dark-muted); }
+.money-arrow { font-size: 12px; color: var(--muted); }
+.money-new { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); line-height: 1.05; }
+.money-new.is-green { color: var(--green); }
+.viz-panel--dark .money-new { color: var(--green-glow); }
+.money-note { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+/* Rocket Cost Cliff SVG */
+.cliff-svg { width: 100%; height: 38px; overflow: visible; }
+.cliff-area { fill: rgba(94, 227, 154, 0.12); }
+.cliff-line { stroke: var(--green-glow); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Rocket 5-to-1 Compute Dollar Blocks (-80% Snowflake) */
+.blocks-stage { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.blocks-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.cblock {
+  height: 36px; border-radius: 9px; display: grid; place-items: center;
+  font-size: 14px; font-weight: 600; will-change: transform, opacity;
+}
+.cblock b { font-weight: 600; }
+.cblock--keep { background: var(--bg); color: var(--ink); box-shadow: 0 4px 12px rgba(255, 255, 255, 0.16); }
+.cblock--drop { background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.55); border: 1px dashed rgba(255, 255, 255, 0.2); }
+.blocks-cap { font-size: 11.5px; color: var(--ink-dark-muted); }
+
+/* Redfin 12d -> 2d Calendar Dot Compression */
+.day-dots {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 2px;
+}
+.ddot {
+  height: 10px; border-radius: 999px; will-change: transform, opacity;
+}
+.ddot--keep { background: var(--green-bright); }
+.ddot--fade { background: rgba(29, 29, 31, 0.16); }
+
+/* Redfin Rising Revenue Curve */
+.rise-svg { width: 100%; height: 38px; overflow: visible; }
+.rise-line { stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; }
+
+/* Delta Flight Efficiency Arc */
+.delta-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.delta-big { font-size: 26px; font-weight: 600; letter-spacing: -0.035em; color: var(--green); font-variant-numeric: tabular-nums; line-height: 1; }
+.delta-head span { font-size: 13px; color: var(--ink-soft); font-weight: 500; }
+.delta-svg { width: 100%; height: 56px; overflow: visible; }
 .delta-track { stroke: rgba(29, 29, 31, 0.1); stroke-width: 2; stroke-dasharray: 4 5; }
 .delta-arc { stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
 
-.imp-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+/* CVE 6x Rising Vertical Money Columns */
+.cols-stage {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; height: 56px;
+}
+.cols-bars {
+  display: flex; align-items: flex-end; gap: 5px; height: 100%; width: 78px;
+}
+.vcol {
+  flex: 1; height: var(--h, 20%); border-radius: 5px 5px 2px 2px;
+  transform-origin: bottom center; will-change: transform;
+}
+.vcol--muted { background: rgba(29, 29, 31, 0.16); }
+.vcol--rise { background: var(--green-bright); }
+.cash-stack { display: flex; flex-direction: column; gap: 4px; margin-top: auto; }
+
+.imp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .imp-chips span {
   font-size: 12px; font-weight: 500; color: var(--ink-soft);
   padding: 4px 10px; border-radius: 999px; background: var(--surface);
@@ -314,7 +370,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .imp-bullets b { color: var(--ink); font-weight: 600; }
 
-/* ----------------------------------------------------------- Living Motion Builds (2x2 + Full Dad Strip) */
+/* ----------------------------------------------------------- Living Motion Builds */
 .bento {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
 }
@@ -323,7 +379,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 .tile {
   position: relative; display: flex; flex-direction: column; justify-content: space-between;
-  min-width: 0; min-height: 236px; padding: 18px 20px; border-radius: 20px; overflow: hidden;
+  min-width: 0; min-height: 230px; padding: 18px 20px; border-radius: 20px; overflow: hidden;
   background: var(--surface); text-align: left; cursor: pointer;
   box-shadow: inset 0 0 0 1px var(--line);
   transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
@@ -369,21 +425,17 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .otd-readout { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .otd-label { font-size: 12.5px; color: var(--muted); }
 .otd-total {
-  font-size: 26px; font-weight: 600; letter-spacing: -0.03em;
+  font-size: 27px; font-weight: 600; letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums; color: var(--ink);
   transition: opacity 140ms var(--ease-out), filter 140ms var(--ease-out);
 }
 .otd-total.is-swapping { opacity: 0.4; filter: blur(2px); }
-.otd-bar { height: 7px; border-radius: 999px; background: var(--surface); overflow: hidden; }
-.otd-bar__fill {
-  display: block; height: 100%; width: 100%; border-radius: 999px;
-  background: var(--ink); transform-origin: 0 50%; transform: scaleX(0.928);
-  transition: transform 260ms var(--ease-out), background-color 200ms var(--ease-out);
+.otd-pill-row { display: flex; flex-wrap: wrap; gap: 6px; padding-right: 34px; }
+.otd-chip {
+  font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums;
+  padding: 4px 9px; border-radius: 999px; background: var(--surface); color: var(--ink);
 }
-.otd-meta {
-  margin-top: 5px; display: flex; justify-content: space-between; padding-right: 32px;
-  font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
-}
+.otd-chip--soft { color: var(--muted); }
 
 /* family-mcp Live Signal Fan-Out */
 .stage--protocol { margin-top: 10px; display: grid; place-items: center; }
@@ -399,22 +451,19 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .tile:not(.is-visible) .proto-pulse { animation-play-state: paused; }
 @keyframes protoFlow { to { stroke-dashoffset: 0; } }
 
-/* School Grade Agent Outcome Meter */
+/* School Grade Agent Score Climb */
 .stage--grade {
   margin-top: 14px; padding: 14px; border-radius: 14px;
   background: var(--bg); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card);
-  display: flex; flex-direction: column; gap: 10px;
+  display: flex; flex-direction: column; gap: 8px;
 }
 .grade-nums { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
 .grade-old { font-size: 19px; font-weight: 500; color: var(--muted); text-decoration: line-through; }
 .grade-arrow { font-size: 15px; color: var(--muted); }
 .grade-new { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--green); }
 .grade-sub { margin-left: auto; font-size: 12px; color: var(--muted); }
-.grade-track { height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; }
-.grade-fill {
-  height: 100%; width: 100%; border-radius: 999px; background: var(--green-bright);
-  transform-origin: 0 50%; transform: scaleX(0.875); will-change: transform;
-}
+.grade-svg { width: 100%; height: 34px; overflow: visible; }
+.grade-line { stroke: var(--green-bright); stroke-width: 2.8; stroke-linecap: round; }
 .grade-steps { display: flex; flex-wrap: wrap; gap: 6px; padding-right: 32px; }
 .grade-steps span {
   font-size: 11.5px; font-weight: 500; padding: 3px 8px; border-radius: 999px;
@@ -558,4 +607,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 /* ----------------------------------------------------------- Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   [data-hero-in], .avatar-bust, .avatar-ring, .proto-pulse { animation: none !important; }
+  .cblock--drop { opacity: 0.2; }
+  .ddot--fade { opacity: 0.25; }
 }
