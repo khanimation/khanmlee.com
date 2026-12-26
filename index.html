@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Khan Lee — Data Leader, AI Builder &amp; Dad</title>
-<meta name="description" content="Khan Lee — Strategy &amp; Analytics Leader at Rocket, AI builder, and dad. Nine years across Rocket, Redfin, and Delta, plus personal Claude and Gemini projects.">
+<title>Khan Lee — Data Leader, AI Builder &amp; Founder</title>
+<meta name="description" content="Khan Lee — Strategy &amp; Analytics Leader at Rocket, founder of BoothPass, AI builder, and dad. Nine years across Rocket, Redfin, and Delta.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Khan Lee — Data Leader, AI Builder &amp; Dad">
-<meta property="og:description" content="Nine years leading cloud analytics, executive scorecards, and AI operations across Rocket, Redfin, and Delta—and building personal Claude and Gemini tools at home.">
+<meta property="og:title" content="Khan Lee — Data Leader, AI Builder &amp; Founder">
+<meta property="og:description" content="Scaling analytics at Rocket, Redfin, and Delta. Building BoothPass, car-buying tools, and AI systems.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://www.khanmlee.com/">
 <link rel="stylesheet" href="assets/portfolio.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script type="module" src="assets/portfolio.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -22,41 +25,56 @@
   <div class="wrap nav__in">
     <a class="nav__brand" href="#top">Khan Lee</a>
     <nav class="nav__links" aria-label="Primary">
-      <a href="#builds">Builds</a>
-      <a href="#experience">Experience</a>
+      <a href="#builds">Work</a>
+      <a href="#experience">Track Record</a>
     </nav>
   </div>
   <div class="scroll-progress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
-  <!-- Straightforward Executive Hero (Pure White Canvas, Zero Card Chrome) -->
+  <!-- Executive Motion Hero: Immediate Impact + Top Spatial Portrait -->
   <section class="hero" id="top" aria-labelledby="hero-h">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="hero__role">Team Leader, Strategy &amp; Analytics at Rocket</p>
-        <h1 class="hero__title" id="hero-h">Data leader. AI builder. Dad.</h1>
-        <p class="hero__sub">
-          Nine years leading cloud analytics, executive scorecards, and AI operations across Rocket, Redfin, and Delta—and shipping personal Claude and Gemini tools at home.
+        <p class="hero__role" data-hero-in>Strategy &amp; Analytics Leader at Rocket. Founder, BoothPass.</p>
+        <h1 class="hero__title" id="hero-h" data-hero-in>Data leader. AI builder. Dad.</h1>
+        <p class="hero__sub" data-hero-in>
+          Nine years scaling analytics at Rocket, Redfin, and Delta. Shipping BoothPass and AI software on the side.
         </p>
 
-        <div class="hero__actions">
+        <div class="hero__actions" data-hero-in>
           <a class="btn btn--primary" href="https://www.linkedin.com/in/khanmlee/" target="_blank" rel="noreferrer">LinkedIn</a>
           <a class="btn btn--secondary" href="https://github.com/khanimation?tab=repositories" target="_blank" rel="noreferrer">GitHub</a>
-          <button type="button" class="btn btn--secondary" id="copy-email" data-email="kltxmail@gmail.com" aria-label="Copy email address kltxmail@gmail.com">Email</button>
+          <button type="button" class="btn btn--secondary" id="copy-email" data-email="kltxmail@gmail.com" aria-label="Copy email address kltxmail@gmail.com">
+            <span class="btn__label" id="copy-email-label">Email</span>
+          </button>
         </div>
 
-        <dl class="hero__metrics">
-          <div class="metric"><dt>Rocket, Redfin, Delta</dt><dd>9 years</dd></div>
-          <div class="metric"><dt>Merger workstreams led</dt><dd>27</dd></div>
-          <div class="metric"><dt>Snowflake spend cut</dt><dd>−80%</dd></div>
-          <div class="metric"><dt>Efficiency with BCG</dt><dd>$10M+</dd></div>
+        <dl class="hero__metrics" data-hero-in>
+          <div class="metric">
+            <dt>Efficiency with BCG</dt>
+            <dd data-count-to="10" data-prefix="$" data-suffix="M+">$10M+</dd>
+          </div>
+          <div class="metric">
+            <dt>Snowflake spend cut</dt>
+            <dd data-count-to="80" data-prefix="−" data-suffix="%">−80%</dd>
+          </div>
+          <div class="metric">
+            <dt>FedEx error spend cut</dt>
+            <dd data-count-to="91" data-prefix="−" data-suffix="%">−91%</dd>
+          </div>
+          <div class="metric">
+            <dt>Merger workstreams led</dt>
+            <dd data-count-to="27" data-prefix="" data-suffix="">27</dd>
+          </div>
         </dl>
       </div>
 
-      <!-- Signature Focal Element: 2-Layer Spatial 3D Realistic Emoji Portrait -->
-      <div class="avatar-wrap" id="avatar-card">
+      <!-- Signature Focal Element: Spring-Tracked 2-Layer 3D Realistic Emoji Portrait -->
+      <div class="avatar-wrap" id="avatar-card" data-hero-in>
         <div class="avatar-stage" id="avatar-stage">
+          <div class="avatar-ring" aria-hidden="true"></div>
           <div class="avatar-orb" id="avatar-orb" aria-hidden="true"></div>
           <img
             class="avatar-bust"
@@ -72,90 +90,216 @@
     </div>
   </section>
 
-  <!-- Selected Builds (Clean Borderless Apple Surfaces, Tap to Expand) -->
+  <!-- Living Motion Showcase: Watch What I Build Instead of Reading -->
   <section class="sec" id="builds" aria-labelledby="builds-h">
     <div class="wrap">
       <div class="sec__head">
-        <h2 class="sec__title" id="builds-h">Selected builds</h2>
-        <p class="sec__note">Select any project for details and links.</p>
+        <h2 class="sec__title" id="builds-h">Built and shipped</h2>
+        <p class="sec__note">Select any build to open details and links.</p>
       </div>
 
       <div class="bento">
-        <button type="button" class="tile" data-detail="family-mcp" data-reveal style="--d: 0ms" aria-label="Open family-mcp project details">
-          <img class="tile__media" data-parallax src="images/friendly-family-mcp-1280.jpg" srcset="images/friendly-family-mcp-720.jpg 720w, images/friendly-family-mcp-1280.jpg 1280w" sizes="(max-width: 600px) 100vw, 400px" width="1280" height="720" loading="lazy" alt="">
-          <div class="tile__top">
-            <h3 class="tile__title">family-mcp</h3>
-            <p class="tile__desc">Shared family Claude skills</p>
+        <!-- 1. Flagship Venture: BoothPass (Live Animated Cashless Scan Stage) -->
+        <article class="tile tile--wide tile--boothpass" data-detail="boothpass" data-motion-card tabindex="0" role="button" aria-label="Open BoothPass venture details">
+          <div class="tile__head">
+            <div>
+              <h3 class="tile__title">BoothPass</h3>
+              <p class="tile__desc">Cashless tickets and wallets for school carnivals and PTAs</p>
+            </div>
+            <span class="tile__pill">getboothpass.com</span>
+          </div>
+
+          <div class="stage stage--boothpass" aria-hidden="true">
+            <div class="bp-pass">
+              <div class="bp-pass__top">
+                <span class="bp-brand">BoothPass</span>
+                <span class="bp-lang" id="bp-lang">EN / ES</span>
+              </div>
+              <div class="bp-qr">
+                <svg viewBox="0 0 64 64" width="52" height="52" fill="currentColor">
+                  <rect x="4" y="4" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="4"/>
+                  <rect x="10" y="10" width="6" height="6" rx="1"/>
+                  <rect x="42" y="4" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="4"/>
+                  <rect x="48" y="10" width="6" height="6" rx="1"/>
+                  <rect x="4" y="42" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="4"/>
+                  <rect x="10" y="48" width="6" height="6" rx="1"/>
+                  <rect x="28" y="8" width="6" height="6" rx="1"/>
+                  <rect x="28" y="20" width="6" height="10" rx="1"/>
+                  <rect x="8" y="28" width="12" height="6" rx="1"/>
+                  <rect x="26" y="36" width="10" height="6" rx="1"/>
+                  <rect x="42" y="28" width="8" height="8" rx="1"/>
+                  <rect x="54" y="28" width="6" height="12" rx="1"/>
+                  <rect x="42" y="44" width="16" height="6" rx="1"/>
+                  <rect x="28" y="48" width="8" height="12" rx="1"/>
+                  <rect x="42" y="54" width="10" height="6" rx="1"/>
+                </svg>
+                <div class="bp-scan-beam"></div>
+              </div>
+              <div class="bp-bal">
+                <span>Wallet</span>
+                <strong id="bp-tickets">24 tickets</strong>
+              </div>
+            </div>
+
+            <div class="bp-feed">
+              <div class="bp-event bp-event--active" id="bp-event-1">
+                <span class="bp-event__name">Ring Toss Booth</span>
+                <span class="bp-event__delta">−2 tickets</span>
+              </div>
+              <div class="bp-event" id="bp-event-2">
+                <span class="bp-event__name">Bounce House</span>
+                <span class="bp-event__delta">−3 tickets</span>
+              </div>
+              <div class="bp-event" id="bp-event-3">
+                <span class="bp-event__name">Lemonade &amp; Snow Cone</span>
+                <span class="bp-event__delta">−2 tickets</span>
+              </div>
+              <div class="bp-specs">
+                <span>5 microservices</span>
+                <span>Stripe Connect</span>
+                <span>100-crowd tested</span>
+              </div>
+            </div>
           </div>
           <span class="tile__plus" aria-hidden="true">+</span>
-        </button>
+        </article>
 
-        <button type="button" class="tile" data-detail="school-grade-agent" data-reveal style="--d: 45ms" aria-label="Open School Grade Agent project details">
-          <img class="tile__media" data-parallax src="images/friendly-school-agent-1280.jpg" srcset="images/friendly-school-agent-720.jpg 720w, images/friendly-school-agent-1280.jpg 1280w" sizes="(max-width: 600px) 100vw, 400px" width="1280" height="720" loading="lazy" alt="">
-          <div class="tile__top">
-            <h3 class="tile__title">School Grade Agent</h3>
-            <p class="tile__desc">Automated weekly grade digests</p>
+        <!-- 2. Interactive Live Mini-Demo: Out-the-Door Car Buying Calculator -->
+        <article class="tile tile--car" data-detail="car-garage" data-motion-card tabindex="0" role="button" aria-label="Open Out-the-Door Car Buying Calculator and Garage Bot details">
+          <div class="tile__head">
+            <div>
+              <h3 class="tile__title">Car Price Calculator</h3>
+              <p class="tile__desc">50-state Out-the-Door web app, Swift iOS, and Garage Bot</p>
+            </div>
+          </div>
+
+          <div class="stage stage--car">
+            <div class="otd-toggle" role="group" aria-label="Calculator preview mode" data-stop-card>
+              <button type="button" class="otd-tab is-active" data-otd-mode="otd">Out-the-Door</button>
+              <button type="button" class="otd-tab" data-otd-mode="sale">Sale Price</button>
+            </div>
+            <div class="otd-readout">
+              <span class="otd-label" id="otd-label">True Out-the-Door</span>
+              <strong class="otd-total" id="otd-total">$36,842</strong>
+            </div>
+            <div class="otd-bars" aria-hidden="true">
+              <div class="otd-bar"><span class="otd-bar__fill otd-bar__fill--base" id="otd-bar-base"></span></div>
+              <div class="otd-meta">
+                <span id="otd-sub-a">Vehicle $34,200</span>
+                <span id="otd-sub-b">Tax &amp; fees $2,642</span>
+              </div>
+            </div>
           </div>
           <span class="tile__plus" aria-hidden="true">+</span>
-        </button>
+        </article>
 
-        <button type="button" class="tile" data-detail="kids-gemini-apps" data-reveal style="--d: 90ms" aria-label="Open Drama Coach and 5 Words a Day project details">
-          <img class="tile__media" data-parallax src="images/friendly-drama-coach-1280.jpg" srcset="images/friendly-drama-coach-720.jpg 720w, images/friendly-drama-coach-1280.jpg 1280w" sizes="(max-width: 600px) 100vw, 400px" width="1280" height="720" loading="lazy" alt="">
-          <div class="tile__top">
-            <h3 class="tile__title">Drama Coach &amp; 5 Words</h3>
-            <p class="tile__desc">Two Gemini apps for kids</p>
+        <!-- 3. Animated Protocol Fan-Out: family-mcp -->
+        <article class="tile tile--protocol" data-detail="family-mcp" data-motion-card tabindex="0" role="button" aria-label="Open family-mcp project details">
+          <div class="tile__head">
+            <div>
+              <h3 class="tile__title">family-mcp</h3>
+              <p class="tile__desc">One Markdown skill powering three AI protocols</p>
+            </div>
+          </div>
+
+          <div class="stage stage--protocol" aria-hidden="true">
+            <svg class="proto-svg" viewBox="0 0 320 124" fill="none">
+              <path class="proto-track" d="M88 52 C132 52, 148 20, 204 20"/>
+              <path class="proto-track" d="M88 52 L204 52"/>
+              <path class="proto-track" d="M88 52 C132 52, 148 84, 204 84"/>
+              <path class="proto-pulse proto-pulse--1" d="M88 52 C132 52, 148 20, 204 20"/>
+              <path class="proto-pulse proto-pulse--2" d="M88 52 L204 52"/>
+              <path class="proto-pulse proto-pulse--3" d="M88 52 C132 52, 148 84, 204 84"/>
+
+              <rect x="4" y="34" width="84" height="36" rx="10" fill="#1d1d1f"/>
+              <text x="46" y="56" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="600">skills/*.md</text>
+
+              <rect x="204" y="6" width="104" height="28" rx="9" fill="#ffffff" stroke="rgba(29,29,31,0.12)"/>
+              <text x="256" y="24" text-anchor="middle" fill="#1d1d1f" font-size="11" font-weight="600">MCP (Claude)</text>
+
+              <rect x="204" y="38" width="104" height="28" rx="9" fill="#ffffff" stroke="rgba(29,29,31,0.12)"/>
+              <text x="256" y="56" text-anchor="middle" fill="#1d1d1f" font-size="11" font-weight="600">ACP (Editors)</text>
+
+              <rect x="204" y="70" width="104" height="28" rx="9" fill="#ffffff" stroke="rgba(29,29,31,0.12)"/>
+              <text x="256" y="88" text-anchor="middle" fill="#1d1d1f" font-size="11" font-weight="600">A2A (Agents)</text>
+            </svg>
           </div>
           <span class="tile__plus" aria-hidden="true">+</span>
-        </button>
+        </article>
 
-        <button type="button" class="tile" data-detail="car-garage" data-reveal style="--d: 0ms" aria-label="Open Car Calculator and Garage Bot project details">
-          <img class="tile__media" data-parallax src="images/friendly-car-garage-1280.jpg" srcset="images/friendly-car-garage-720.jpg 720w, images/friendly-car-garage-1280.jpg 1280w" sizes="(max-width: 600px) 100vw, 400px" width="1280" height="720" loading="lazy" alt="">
-          <div class="tile__top">
-            <h3 class="tile__title">Car Calc &amp; Garage Bot</h3>
-            <p class="tile__desc">50-state iOS app and Telegram bot</p>
+        <!-- 4. Animated Outcome Meter: School Grade Agent -->
+        <article class="tile tile--grade" data-detail="school-grade-agent" data-motion-card tabindex="0" role="button" aria-label="Open School Grade Agent project details">
+          <div class="tile__head">
+            <div>
+              <h3 class="tile__title">School Grade Agent</h3>
+              <p class="tile__desc">Claude workflow for weekly family grade digests</p>
+            </div>
+          </div>
+
+          <div class="stage stage--grade" aria-hidden="true">
+            <div class="grade-nums">
+              <span class="grade-old">71.6</span>
+              <span class="grade-arrow">→</span>
+              <strong class="grade-new" data-grade-target="87.5">87.5</strong>
+              <span class="grade-sub">9th-grade CS</span>
+            </div>
+            <div class="grade-track">
+              <div class="grade-fill"></div>
+            </div>
+            <div class="grade-steps">
+              <span>Portal read</span>
+              <span>Sheet logged</span>
+              <span>Checklist sent</span>
+            </div>
           </div>
           <span class="tile__plus" aria-hidden="true">+</span>
-        </button>
+        </article>
 
-        <button type="button" class="tile tile--health" data-detail="bodyweight-viz" data-draw-chart data-reveal style="--d: 45ms" aria-label="Open 15-Year Health Data project details">
-          <div class="tile__top">
-            <h3 class="tile__title">15-Year Health Data</h3>
-            <p class="tile__desc">Down 33 lb in 2025 on Tableau</p>
+        <!-- 5. Scroll-Drawn Curve: 15-Year Health Data -->
+        <article class="tile tile--health" data-detail="bodyweight-viz" data-draw-chart data-motion-card tabindex="0" role="button" aria-label="Open 15-Year Health Data details">
+          <div class="tile__head">
+            <div>
+              <h3 class="tile__title">15-Year Health Data</h3>
+              <p class="tile__desc">Down 33 lb in 2025 on Tableau Public</p>
+            </div>
           </div>
+
           <div class="health-chart" aria-hidden="true">
-            <svg class="health-svg" viewBox="0 0 310 100">
-              <line x1="8" y1="20" x2="302" y2="20" stroke="#1d1d1f" stroke-opacity="0.06" stroke-dasharray="4 4"/>
-              <line x1="8" y1="54" x2="302" y2="54" stroke="#1d1d1f" stroke-opacity="0.06" stroke-dasharray="4 4"/>
-              <line x1="8" y1="88" x2="302" y2="88" stroke="#1d1d1f" stroke-opacity="0.08"/>
-              <path class="health-line-past" d="M12 42 C32 24, 46 56, 68 32 C90 14, 108 52, 130 28 C154 12, 174 46, 198 24 C216 12, 230 24, 244 16"/>
-              <path class="health-line-drop" d="M244 16 C260 34, 276 66, 294 88"/>
-              <circle class="health-dot" cx="294" cy="88" r="5"/>
+            <svg class="health-svg" viewBox="0 0 310 96">
+              <line x1="8" y1="18" x2="302" y2="18" stroke="#1d1d1f" stroke-opacity="0.06" stroke-dasharray="4 4"/>
+              <line x1="8" y1="52" x2="302" y2="52" stroke="#1d1d1f" stroke-opacity="0.06" stroke-dasharray="4 4"/>
+              <line x1="8" y1="84" x2="302" y2="84" stroke="#1d1d1f" stroke-opacity="0.08"/>
+              <path class="health-line-past" d="M12 40 C32 22, 46 54, 68 30 C90 12, 108 50, 130 26 C154 10, 174 44, 198 22 C216 10, 230 22, 244 14"/>
+              <path class="health-line-drop" d="M244 14 C260 32, 276 64, 294 84"/>
+              <circle class="health-dot" cx="294" cy="84" r="5"/>
             </svg>
             <div class="health-years"><span>2010</span><span>2015</span><span>2020</span><span>2025</span></div>
           </div>
           <span class="tile__plus" aria-hidden="true">+</span>
-        </button>
+        </article>
 
-        <button type="button" class="tile" data-detail="dad-life" data-reveal style="--d: 90ms" aria-label="Open Off the Clock dad stories">
-          <div class="tile__split" aria-hidden="true">
+        <!-- 6. Full-Width Dad & Kids AI Strip (Zero Orphan Cells Across All Breakpoints) -->
+        <article class="tile tile--full tile--dad" data-detail="dad-life" data-motion-card tabindex="0" role="button" aria-label="Open Kids Gemini Apps and Off the Clock details">
+          <div class="dad-copy">
+            <h3 class="tile__title">Kids AI &amp; Off the Clock</h3>
+            <p class="tile__desc">Home-cooked Gemini apps (Drama Coach &amp; 5 Words), youth soccer &amp; volleyball coaching, $152.80 lemonade KPIs, and a cedar backyard Tree Haus.</p>
+          </div>
+          <div class="dad-photos" aria-hidden="true">
+            <img src="images/friendly-drama-coach-720.jpg" width="720" height="405" loading="lazy" alt="">
             <img src="images/friendly-lemonade-600.jpg" width="600" height="450" loading="lazy" alt="">
             <img src="images/tree-haus-600.jpg" width="600" height="450" loading="lazy" alt="">
           </div>
-          <div class="tile__top">
-            <h3 class="tile__title">Off the Clock</h3>
-            <p class="tile__desc">Lemonade KPIs, coaching, Tree Haus</p>
-          </div>
           <span class="tile__plus" aria-hidden="true">+</span>
-        </button>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Experience + Core Tools (Apple Light-Gray Band, Architectural Hairline List) -->
+  <!-- Scannable Executive Track Record (Numbers First, Expand for Full Scope) -->
   <section class="sec sec--gray" id="experience" aria-labelledby="exp-h">
     <div class="wrap">
       <div class="sec__head">
-        <h2 class="sec__title" id="exp-h">Experience</h2>
+        <h2 class="sec__title" id="exp-h">Track record</h2>
         <p class="sec__note">B.S. Economics, UT Dallas</p>
       </div>
 
@@ -163,7 +307,11 @@
         <div class="role" data-open="false">
           <button type="button" class="role__btn" aria-expanded="false">
             <span class="role__co">Rocket<small>Team Leader, Strategy &amp; Analytics</small></span>
-            <span class="role__sum">2025 Top Performer, 557 AWS objects moved to Snowflake, FedEx error spend down 91%</span>
+            <span class="role__tags">
+              <span class="rtag rtag--strong">2025 Top Performer</span>
+              <span class="rtag">557 AWS → Snowflake</span>
+              <span class="rtag">−91% FedEx spend</span>
+            </span>
             <span class="role__date">2025–Now</span>
             <span class="role__icon" aria-hidden="true">+</span>
           </button>
@@ -179,7 +327,11 @@
         <div class="role" data-open="false">
           <button type="button" class="role__btn" aria-expanded="false">
             <span class="role__co">Redfin<small>Senior Data Analyst II</small></span>
-            <span class="role__sum">$4M incentive pipeline, 90% less AP effort, 8 core data marts (12d to 2d turnaround)</span>
+            <span class="role__tags">
+              <span class="rtag rtag--strong">$4M incentive pipeline</span>
+              <span class="rtag">−90% AP effort</span>
+              <span class="rtag">12d → 2d turnaround</span>
+            </span>
             <span class="role__date">2021–2025</span>
             <span class="role__icon" aria-hidden="true">+</span>
           </button>
@@ -195,7 +347,10 @@
         <div class="role" data-open="false">
           <button type="button" class="role__btn" aria-expanded="false">
             <span class="role__co">Delta Air Lines<small>Analytics Specialist</small></span>
-            <span class="role__sum">Board and executive compensation KPIs, crew rotation modeling with BCG</span>
+            <span class="role__tags">
+              <span class="rtag rtag--strong">$10M+ with BCG</span>
+              <span class="rtag">Board &amp; exec comp KPIs</span>
+            </span>
             <span class="role__date">2019–2021</span>
             <span class="role__icon" aria-hidden="true">+</span>
           </button>
@@ -210,7 +365,11 @@
         <div class="role" data-open="false">
           <button type="button" class="role__btn" aria-expanded="false">
             <span class="role__co">CVE &amp; The Exchange<small>RMA Manager &amp; CRM Analyst</small></span>
-            <span class="role__sum">Managed team of 9, $2.4M OEM recovery, $7M returns bottleneck cleared</span>
+            <span class="role__tags">
+              <span class="rtag rtag--strong">Managed team of 9</span>
+              <span class="rtag">$2.4M OEM recovery</span>
+              <span class="rtag">$7M bottleneck cleared</span>
+            </span>
             <span class="role__date">2017–2019</span>
             <span class="role__icon" aria-hidden="true">+</span>
           </button>
@@ -225,7 +384,7 @@
 
       <div class="tools-row">
         <span class="tools-label">Core stack</span>
-        <div class="dock" aria-label="Core platforms and tools">
+        <div class="dock" id="stack-dock" aria-label="Core platforms and tools">
           <span class="dock__item"><img src="assets/icons/snowflake.svg" width="20" height="20" loading="lazy" alt="Snowflake"><span class="dock__tip">Snowflake</span></span>
           <span class="dock__item"><img src="assets/icons/claude.svg" width="20" height="20" loading="lazy" alt="Claude"><span class="dock__tip">Claude</span></span>
           <span class="dock__item"><img src="assets/icons/python.svg" width="20" height="20" loading="lazy" alt="Python"><span class="dock__tip">Python</span></span>
@@ -246,15 +405,19 @@
   <div class="wrap foot__bar">
     <span>&copy; 2026 Khan Lee, Richardson, TX</span>
     <div class="foot__meta">
+      <a href="https://getboothpass.com" target="_blank" rel="noreferrer">BoothPass</a>
       <a href="https://public.tableau.com/app/profile/khanlee" target="_blank" rel="noreferrer">Tableau Public</a>
       <span>www.khanmlee.com</span>
     </div>
   </div>
 </footer>
 
-<!-- Progressive-Disclosure Detail Sheet -->
+<!-- Swipe-to-Dismiss Apple Detail Sheet -->
 <div class="sheet-backdrop" id="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
-  <div class="sheet">
+  <div class="sheet" id="sheet-panel">
+    <div class="sheet__handle-zone" id="sheet-drag-zone" aria-hidden="true">
+      <span class="sheet__handle"></span>
+    </div>
     <div class="sheet__hero">
       <div id="sheet-hero-wrap" style="width:100%;height:100%"></div>
       <button type="button" class="sheet__close" id="sheet-close" aria-label="Close details">&times;</button>
@@ -271,7 +434,5 @@
     </div>
   </div>
 </div>
-
-<script type="module" src="assets/portfolio.js"></script>
 </body>
 </html>
