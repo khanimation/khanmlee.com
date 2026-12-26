@@ -1,23 +1,5 @@
-/* khanmlee.com — GSAP Motion Choreography, Interactive Mini-Demos & Swipe-to-Dismiss Sheet */
+/* khanmlee.com — Scroll-Scrubbed Track Record Motion, Spring 3D Portrait & Interactive Demos */
 const DETAILS = {
-  boothpass: {
-    tag: 'Founder & Architect, getboothpass.com',
-    title: 'BoothPass',
-    bannerTitle: 'BoothPass',
-    bannerSub: 'Cashless event wallets & QR ticketing for schools, PTAs, and community carnivals',
-    lead: 'End-to-end event commerce platform built to replace paper tickets and cash boxes at school carnivals, PTAs, and church fundraisers—designed for volunteer speed and treasurer clarity.',
-    points: [
-      'Full-stack architecture: 5 TypeScript microservices + PWA (gateway, events, wallet, payments, raffle) backed by Neon Postgres and Stripe Connect.',
-      'Bilingual English & Spanish guest and volunteer screens built for zero-friction event-day onboarding.',
-      'Verified under simulated 100-user live crowd load testing with real-time booth redemption and prize reconciliation.',
-    ],
-    stat: 'Zero cash boxes. Instant QR ticket redemption. Real-time treasurer settlement.',
-    stack: ['TypeScript', 'PWA', 'Microservices', 'Neon Postgres', 'Stripe Connect', 'Bilingual EN/ES'],
-    links: [
-      { label: 'Visit getboothpass.com', href: 'https://getboothpass.com', primary: true },
-      { label: 'Connect on LinkedIn', href: 'https://www.linkedin.com/in/khanmlee/' },
-    ],
-  },
   'car-garage': {
     tag: 'Web, Native Swift iOS, Multimodal Bot',
     title: 'Out-the-Door Car Calculator & Garage Bot',
@@ -118,10 +100,10 @@ const init = () => {
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const hasGsap = typeof window.gsap !== 'undefined';
 
-  // 1. GSAP Kinetic Impact Counters + Bulletproof Tile Choreography
-  // Hero entrance runs via GPU CSS keyframes (zero JS-wait flash); GSAP drives counters, springs & scroll polish.
+  // 1. GSAP Kinetic Counters + True Scroll-Scrubbed Track Record & Build Motion
   if (hasGsap && !reduced) {
-    const { gsap } = window;
+    const { gsap, ScrollTrigger } = window;
+    if (ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
     // Smooth tabular number count-up on hero metrics
     document.querySelectorAll('[data-count-to]').forEach((el) => {
@@ -132,7 +114,7 @@ const init = () => {
       gsap.to(obj, {
         val: target,
         duration: 0.85,
-        delay: 0.12,
+        delay: 0.1,
         ease: 'power2.out',
         onUpdate: () => {
           el.textContent = `${prefix}${Math.round(obj.val)}${suffix}`;
@@ -143,69 +125,144 @@ const init = () => {
       });
     });
 
-    // Subtle lift-in on build cards when entering viewport (always visible by default, never hidden!)
-    const tiles = [...document.querySelectorAll('[data-motion-card]')];
-    const animated = new WeakSet();
-    const revealTile = (tile, idx = 0) => {
-      if (animated.has(tile)) return;
-      animated.add(tile);
-      gsap.fromTo(
-        tile,
-        { y: 12, scale: 0.985 },
-        {
-          y: 0,
-          scale: 1,
-          duration: 0.42,
-          delay: Math.min(idx * 0.05, 0.2),
-          ease: 'power3.out',
-          clearProps: 'transform',
-        }
-      );
-    };
-    const tileIO = new IntersectionObserver(
-      (entries) => {
-        let batchIdx = 0;
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          revealTile(entry.target, batchIdx++);
-          tileIO.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.08 }
-    );
-    tiles.forEach((tile) => tileIO.observe(tile));
+    if (ScrollTrigger) {
+      // A. Hero portrait 2-layer scroll parallax (bust glides faster than studio orb)
+      const stage = document.getElementById('avatar-stage');
+      const orb = document.getElementById('avatar-orb');
+      if (stage && orb) {
+        gsap.to(stage, {
+          y: -26,
+          scale: 0.94,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.55,
+          },
+        });
+        gsap.to(orb, {
+          y: 12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.55,
+          },
+        });
+      }
+
+      // B. Scroll-scrubbed accomplishment bars (Snowflake −80%, FedEx −91%, Redfin 12d→2d, AP −90%, CVE $2.4M/$7M, Grade 71.6→87.5)
+      document.querySelectorAll('[data-scrub-scale]').forEach((bar) => {
+        const [fromVal, toVal] = bar.dataset.scrubScale.split(',').map(Number);
+        const card = bar.closest('.imp-card, .tile') || bar;
+        gsap.fromTo(
+          bar,
+          { scaleX: fromVal },
+          {
+            scaleX: toVal,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 92%',
+              end: 'top 42%',
+              scrub: 0.55,
+            },
+          }
+        );
+      });
+
+      // C. Scroll-scrubbed SVG stroke draws (Delta $10M+ BCG arc & 15-Year Health −33 lb curve)
+      document.querySelectorAll('[data-scrub-stroke]').forEach((path) => {
+        const len = typeof path.getTotalLength === 'function' ? path.getTotalLength() : 320;
+        const card = path.closest('.imp-card, .tile') || path;
+        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+        gsap.to(path, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 92%',
+            end: 'top 40%',
+            scrub: 0.55,
+          },
+        });
+      });
+
+      // D. Scroll-scrubbed subtle lift on Track Record cards & Build tiles (always visible, tactile kinetic flow)
+      document.querySelectorAll('.imp-card, [data-motion-card]').forEach((card, idx) => {
+        gsap.fromTo(
+          card,
+          { y: 22 + (idx % 2) * 10 },
+          {
+            y: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 96%',
+              end: 'top 64%',
+              scrub: 0.5,
+            },
+          }
+        );
+      });
+
+      // E. Scroll-scrubbed staggered depth on Off the Clock photos
+      document.querySelectorAll('[data-parallax-y]').forEach((img) => {
+        const dy = parseFloat(img.dataset.parallaxY) || 10;
+        gsap.fromTo(
+          img,
+          { y: dy },
+          {
+            y: -dy,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img.closest('.tile') || img,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.65,
+            },
+          }
+        );
+      });
+    }
+  } else {
+    // Reduced motion / no-GSAP final achieved bar states immediately
+    document.querySelectorAll('[data-scrub-scale]').forEach((bar) => {
+      const [, toVal] = bar.dataset.scrubScale.split(',').map(Number);
+      bar.style.transform = `scaleX(${toVal})`;
+    });
   }
 
-  // 2. Spring-Smoothed 2-Layer 3D Portrait Parallax (gsap.quickTo for physical inertia)
+  // 2. Spring-Smoothed 2-Layer 3D Portrait Parallax (gsap.quickTo)
   const avatarCard = document.getElementById('avatar-card');
   const avatarStage = document.getElementById('avatar-stage');
   const avatarBust = document.getElementById('avatar-bust');
-  if (avatarCard && avatarStage && finePointer && !reduced) {
-    if (hasGsap) {
-      const rxTo = window.gsap.quickTo(avatarStage, 'rotationX', { duration: 0.42, ease: 'power3.out' });
-      const ryTo = window.gsap.quickTo(avatarStage, 'rotationY', { duration: 0.42, ease: 'power3.out' });
-      const bxTo = avatarBust ? window.gsap.quickTo(avatarBust, 'x', { duration: 0.38, ease: 'power3.out' }) : null;
-      const byTo = avatarBust ? window.gsap.quickTo(avatarBust, 'y', { duration: 0.38, ease: 'power3.out' }) : null;
+  if (avatarCard && avatarStage && finePointer && !reduced && hasGsap) {
+    const rxTo = window.gsap.quickTo(avatarStage, 'rotationX', { duration: 0.42, ease: 'power3.out' });
+    const ryTo = window.gsap.quickTo(avatarStage, 'rotationY', { duration: 0.42, ease: 'power3.out' });
+    const bxTo = avatarBust ? window.gsap.quickTo(avatarBust, 'x', { duration: 0.38, ease: 'power3.out' }) : null;
+    const byTo = avatarBust ? window.gsap.quickTo(avatarBust, 'y', { duration: 0.38, ease: 'power3.out' }) : null;
 
-      avatarCard.addEventListener('pointermove', (e) => {
-        const r = avatarCard.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        rxTo(-py * 15);
-        ryTo(px * 15);
-        bxTo?.(px * 11);
-        byTo?.(py * 9 - 2);
-      });
-      avatarCard.addEventListener('pointerleave', () => {
-        rxTo(0);
-        ryTo(0);
-        bxTo?.(0);
-        byTo?.(0);
-      });
-    }
+    avatarCard.addEventListener('pointermove', (e) => {
+      const r = avatarCard.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      rxTo(-py * 15);
+      ryTo(px * 15);
+      bxTo?.(px * 11);
+      byTo?.(py * 9 - 2);
+    });
+    avatarCard.addEventListener('pointerleave', () => {
+      rxTo(0);
+      ryTo(0);
+      bxTo?.(0);
+      byTo?.(0);
+    });
   }
 
-  // 3. Scroll Progress Bar + Viewport-Aware Motion Gating (Pause offscreen animations)
+  // 3. Scroll Progress Bar + Viewport-Aware Animation Gating
   const progressBar = document.querySelector('.scroll-progress');
   let scrollTick = false;
   const updateScroll = () => {
@@ -223,62 +280,32 @@ const init = () => {
   updateScroll();
 
   const motionCards = [...document.querySelectorAll('[data-motion-card]')];
-  const bpTile = document.querySelector('.tile--boothpass');
-  let bpTimer = null;
-  let bpStep = 0;
-  const bpTicketsEl = document.getElementById('bp-tickets');
-  const bpEvents = [
-    document.getElementById('bp-event-1'),
-    document.getElementById('bp-event-2'),
-    document.getElementById('bp-event-3'),
-  ];
-  const bpStates = [
-    { tickets: '24 tickets', active: 0 },
-    { tickets: '21 tickets', active: 1 },
-    { tickets: '19 tickets', active: 2 },
-  ];
-
-  const startBoothPassLoop = () => {
-    if (reduced || bpTimer) return;
-    bpTimer = setInterval(() => {
-      bpStep = (bpStep + 1) % bpStates.length;
-      const st = bpStates[bpStep];
-      if (bpTicketsEl) bpTicketsEl.textContent = st.tickets;
-      bpEvents.forEach((el, idx) => el?.classList.toggle('bp-event--active', idx === st.active));
-    }, 2400);
-  };
-  const stopBoothPassLoop = () => {
-    if (bpTimer) {
-      clearInterval(bpTimer);
-      bpTimer = null;
-    }
-  };
-
   if (reduced) {
-    motionCards.forEach((el) => el.classList.add('is-visible', 'is-drawn'));
+    motionCards.forEach((el) => el.classList.add('is-visible'));
   } else {
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           entry.target.classList.toggle('is-visible', entry.isIntersecting);
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-drawn');
-          }
-          if (entry.target === bpTile) {
-            entry.isIntersecting ? startBoothPassLoop() : stopBoothPassLoop();
-          }
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     );
     motionCards.forEach((el) => io.observe(el));
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stopBoothPassLoop();
-      else if (bpTile?.classList.contains('is-visible')) startBoothPassLoop();
-    });
   }
 
-  // 4. Interactive Out-the-Door Car Calculator Mini-Widget (Live Toggle Inside Card)
+  // 4. Expandable Track Record Cards
+  document.querySelectorAll('.imp-card__trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.imp-card');
+      const isOpen = card.dataset.open === 'true';
+      card.dataset.open = String(!isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 300);
+    });
+  });
+
+  // 5. Interactive Out-the-Door Car Price Calculator Toggle
   const otdTabs = [...document.querySelectorAll('[data-otd-mode]')];
   const otdLabel = document.getElementById('otd-label');
   const otdTotal = document.getElementById('otd-total');
@@ -326,7 +353,7 @@ const init = () => {
     });
   });
 
-  // 5. Stack Dock: Skip tooltip delay on subsequent adjacent hovers (emil-design-eng)
+  // 6. Stack Dock Instant Subsequent Tooltips (emil-design-eng)
   const dock = document.getElementById('stack-dock');
   if (dock && finePointer) {
     let warmTimer = null;
@@ -339,17 +366,7 @@ const init = () => {
     });
   }
 
-  // 6. Expandable Track Record Accordion
-  document.querySelectorAll('.role__btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const role = btn.closest('.role');
-      const isOpen = role.dataset.open === 'true';
-      role.dataset.open = String(!isOpen);
-      btn.setAttribute('aria-expanded', String(!isOpen));
-    });
-  });
-
-  // 7. Swipe-to-Dismiss Apple Detail Sheet (1:1 Track Phase + Velocity Release Phase)
+  // 7. Swipe-to-Dismiss Apple Detail Sheet
   const backdrop = document.getElementById('sheet-backdrop');
   const sheet = document.getElementById('sheet-panel');
   const dragZone = document.getElementById('sheet-drag-zone');
@@ -381,12 +398,6 @@ const init = () => {
             <path d="M384 16 C406 36, 426 68, 446 88" stroke="#146c3a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
             <circle cx="446" cy="88" r="6" fill="#146c3a"/>
           </svg>
-        </div>`;
-    } else if (d.bannerTitle) {
-      heroWrap.innerHTML = `
-        <div class="sheet__banner">
-          <span class="sheet__banner-num">${d.bannerTitle}</span>
-          <span class="sheet__banner-sub">${d.bannerSub}</span>
         </div>`;
     } else {
       heroWrap.innerHTML = `<img src="${d.hero}" alt="${d.title}">`;
@@ -428,7 +439,6 @@ const init = () => {
     lastTrigger?.focus();
   };
 
-  // Support both click and keyboard Enter/Space on interactive tile cards
   document.querySelectorAll('[data-detail]').forEach((el) => {
     el.addEventListener('click', (e) => {
       if (e.target.closest('[data-stop-card]')) return;
@@ -443,7 +453,6 @@ const init = () => {
     });
   });
 
-  // Mobile 1:1 swipe-to-dismiss gesture (gestures skill: track phase = direct transform, release = velocity check)
   if (dragZone && sheet && backdrop) {
     let dragging = false;
     let startY = 0;
@@ -462,7 +471,6 @@ const init = () => {
     dragZone.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       const raw = e.clientY - startY;
-      // Rubber-band damping upward, 1:1 downward
       lastDy = raw < 0 ? raw * 0.2 : raw;
       sheet.style.transform = `translateY(${lastDy.toFixed(1)}px)`;
     });
@@ -471,7 +479,7 @@ const init = () => {
       dragging = false;
       sheet.classList.remove('is-dragging');
       const dt = Math.max(1, performance.now() - startTime);
-      const velocity = lastDy / dt; // px/ms
+      const velocity = lastDy / dt;
       if (lastDy > 110 || velocity > 0.35) {
         closeSheet();
       } else {
@@ -490,7 +498,7 @@ const init = () => {
     if (e.key === 'Escape') closeSheet();
   });
 
-  // 8. Copy email with blur-masked crossfade (emil-design-eng)
+  // 8. Copy email with blur-masked crossfade
   const copyBtn = document.getElementById('copy-email');
   const copyLabel = document.getElementById('copy-email-label');
   const swapLabel = (text) => {
