@@ -150,8 +150,8 @@ const init = () => {
           scrollTrigger: {
             trigger: card,
             start: 'top 96%',
-            end: card.classList.contains('imp-card') ? 'top 56%' : 'top 48%',
-            scrub: 0.45,
+            end: card.classList.contains('imp-card') ? 'top 64%' : 'top 52%',
+            scrub: 0.35,
           },
           onUpdate: () => {
             const formatted = decimals > 0 ? state.val.toFixed(decimals) : Math.round(state.val);
@@ -160,30 +160,7 @@ const init = () => {
         });
       });
 
-      // C. Rocket 5-to-1 Snowflake Compute Dollar Blocks (4 blocks lift & fade out as you scroll!)
-      document.querySelectorAll('[data-scrub-blocks]').forEach((row) => {
-        const drops = row.querySelectorAll('.cblock--drop');
-        const card = row.closest('.imp-card') || row;
-        gsap.fromTo(
-          drops,
-          { opacity: 0.95, y: 0, scale: 1 },
-          {
-            opacity: 0.2,
-            y: -7,
-            scale: 0.88,
-            stagger: 0.08,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 96%',
-              end: 'top 56%',
-              scrub: 0.45,
-            },
-          }
-        );
-      });
-
-      // D. Redfin 12-day -> 2-day calendar dot fade-out as you scroll
+      // C. Redfin 12-day -> 2-day calendar dot fade-out as you scroll
       document.querySelectorAll('[data-scrub-dots]').forEach((grid) => {
         const fades = grid.querySelectorAll('.ddot--fade');
         const card = grid.closest('.imp-card') || grid;
@@ -198,14 +175,14 @@ const init = () => {
             scrollTrigger: {
               trigger: card,
               start: 'top 96%',
-              end: 'top 56%',
-              scrub: 0.45,
+              end: 'top 62%',
+              scrub: 0.4,
             },
           }
         );
       });
 
-      // E. CVE Rising 6x Vertical Money Column ($2.4M rises tall above 3 small prior years!)
+      // D. CVE Rising 6x Vertical Money Column ($2.4M rises tall above 3 small prior years!)
       document.querySelectorAll('[data-scrub-col]').forEach((col) => {
         const card = col.closest('.imp-card') || col;
         gsap.fromTo(
@@ -217,14 +194,14 @@ const init = () => {
             scrollTrigger: {
               trigger: card,
               start: 'top 96%',
-              end: 'top 56%',
-              scrub: 0.45,
+              end: 'top 62%',
+              scrub: 0.4,
             },
           }
         );
       });
 
-      // F. Scroll-scrubbed SVG stroke draws (FedEx cost cliff, Redfin +40% YoY curve, Delta $10M+ arc, Grade climb, 15-yr Health curve)
+      // E. Scroll-scrubbed SVG stroke draws (FedEx cost cliff, Snowflake Usage/Cost X, Redfin +40% curve, Delta High Throughput arc, Grade climb, Health curve)
       document.querySelectorAll('[data-scrub-stroke]').forEach((path) => {
         const len = typeof path.getTotalLength === 'function' ? path.getTotalLength() : 320;
         const card = path.closest('.imp-card, .tile') || path;
@@ -234,9 +211,9 @@ const init = () => {
           ease: 'none',
           scrollTrigger: {
             trigger: card,
-            start: 'top 92%',
-            end: 'top 42%',
-            scrub: 0.55,
+            start: 'top 96%',
+            end: card.classList.contains('imp-card') ? 'top 62%' : 'top 50%',
+            scrub: 0.4,
           },
         });
       });

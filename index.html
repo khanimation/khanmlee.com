@@ -51,6 +51,14 @@
           </button>
         </div>
 
+        <div class="hero__focus" data-hero-in aria-label="Core areas of impact">
+          <span>Mergers</span>
+          <span>Data Migration</span>
+          <span>Analytics</span>
+          <span>Cost Savings</span>
+          <span>AI Impact</span>
+        </div>
+
         <dl class="hero__metrics" data-hero-in>
           <div class="metric">
             <dt>Efficiency with BCG</dt>
@@ -133,28 +141,38 @@
                 </svg>
               </div>
 
-              <!-- 5 Compute Units -> 1 Lean Unit (-80% Snowflake) -->
+              <!-- Snowflake: Usage UP (cyan) vs Cost DOWN (emerald -80%) -->
               <div class="viz-panel viz-panel--dark">
                 <div class="viz-panel__head">
-                  <span>Snowflake spend</span>
-                  <span class="viz-tag viz-tag--light">−80%</span>
+                  <span class="viz-head-icon">
+                    <img src="assets/icons/snowflake.svg" width="15" height="15" alt="">
+                    Snowflake
+                  </span>
+                  <span class="viz-tag viz-tag--glow">−80% cost</span>
                 </div>
-                <div class="blocks-stage">
-                  <div class="blocks-row" data-scrub-blocks>
-                    <span class="cblock cblock--keep"><b>$</b></span>
-                    <span class="cblock cblock--drop"><b>$</b></span>
-                    <span class="cblock cblock--drop"><b>$</b></span>
-                    <span class="cblock cblock--drop"><b>$</b></span>
-                    <span class="cblock cblock--drop"><b>$</b></span>
-                  </div>
-                  <span class="blocks-cap">5× compute reduced to 1×</span>
+                <div class="sf-legend">
+                  <span class="sf-up">Usage ↑</span>
+                  <span class="sf-down">Cost ↓</span>
                 </div>
+                <svg class="sf-svg" viewBox="0 0 180 54" fill="none">
+                  <line x1="4" y1="27" x2="176" y2="27" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4"/>
+                  <!-- Rising Usage Curve -->
+                  <path class="sf-usage-track" d="M6 46 C48 44, 82 32, 122 18 C144 11, 160 8, 174 6"/>
+                  <path class="sf-usage-line" data-scrub-stroke d="M6 46 C48 44, 82 32, 122 18 C144 11, 160 8, 174 6"/>
+                  <path class="sf-usage-pulse" d="M6 46 C48 44, 82 32, 122 18 C144 11, 160 8, 174 6"/>
+                  <!-- Falling Cost Curve -->
+                  <path class="sf-cost-track" d="M6 8 C46 10, 78 24, 118 39 C140 46, 158 47, 174 48"/>
+                  <path class="sf-cost-line" data-scrub-stroke d="M6 8 C46 10, 78 24, 118 39 C140 46, 158 47, 174 48"/>
+                  <path class="sf-cost-pulse" d="M6 8 C46 10, 78 24, 118 39 C140 46, 158 47, 174 48"/>
+                  <circle cx="174" cy="6" r="3.5" fill="#38bdf8"/>
+                  <circle cx="174" cy="48" r="3.5" fill="#5ee39a"/>
+                </svg>
               </div>
             </div>
 
             <div class="imp-chips">
-              <span>557 AWS → Snowflake</span>
               <span>27 merger workstreams</span>
+              <span>557 AWS → Snowflake migration</span>
             </div>
           </button>
 
@@ -241,7 +259,7 @@
           </div></div>
         </article>
 
-        <!-- 3. Delta Air Lines: Rolling $10M+ Money Counter + Scroll-Driven Flight Route Beacon -->
+        <!-- 3. Delta Air Lines: High Throughput Initiative (Pilots, Flight Attendants & Plane) -->
         <article class="imp-card" data-role-card data-open="false">
           <button type="button" class="imp-card__trigger" aria-expanded="false">
             <div class="imp-card__top">
@@ -258,29 +276,35 @@
             <div class="viz-panel viz-panel--wide" aria-hidden="true">
               <div class="delta-head">
                 <strong class="delta-big" data-scrub-num="0,10,$,,M+">$10M+</strong>
-                <span>BCG operational efficiency saved</span>
+                <span>High Throughput Initiative (BCG)</span>
               </div>
-              <svg class="delta-svg" viewBox="0 0 320 56" fill="none">
-                <path class="delta-track" d="M16 44 Q160 0 304 44"/>
-                <path class="delta-arc" data-scrub-stroke d="M16 44 Q160 0 304 44"/>
-                <circle cx="16" cy="44" r="3.5" fill="#1d1d1f"/>
-                <circle cx="160" cy="22" r="3.5" fill="#146c3a"/>
-                <circle cx="304" cy="44" r="4" fill="#146c3a"/>
-                <text x="16" y="55" text-anchor="start" fill="#52525b" font-size="9.5" font-weight="500">Pilots</text>
-                <text x="160" y="37" text-anchor="middle" fill="#52525b" font-size="9.5" font-weight="500">Fleets</text>
-                <text x="304" y="55" text-anchor="end" fill="#52525b" font-size="9.5" font-weight="500">Hubs</text>
-              </svg>
+              <div class="delta-arc-wrap">
+                <svg class="delta-svg" viewBox="0 0 320 48" fill="none">
+                  <path class="delta-track" d="M18 40 Q160 0 302 40"/>
+                  <path class="delta-arc" data-scrub-stroke d="M18 40 Q160 0 302 40"/>
+                  <path class="delta-pulse" d="M18 40 Q160 0 302 40"/>
+                  <circle cx="18" cy="40" r="3.5" fill="#1d1d1f"/>
+                  <circle cx="160" cy="20" r="3.5" fill="#146c3a"/>
+                  <circle cx="302" cy="40" r="4" fill="#146c3a"/>
+                </svg>
+                <span class="delta-plane" aria-hidden="true">✈️</span>
+              </div>
+              <div class="delta-crew">
+                <span>👨‍✈️ Pilots</span>
+                <span>👩‍✈️ Flight Attendants</span>
+                <span>✈️ Plane (Shell)</span>
+              </div>
             </div>
 
             <div class="imp-chips">
               <span>Board &amp; exec comp KPIs</span>
-              <span>Crew rotation modeling</span>
+              <span>Crew rotation &amp; hub throughput</span>
             </div>
           </button>
 
           <div class="imp-card__body"><div class="imp-card__inner">
             <ul class="imp-bullets">
-              <li><b>BCG partnership:</b> Lead analyst on a $10M+ operational efficiency initiative across Pilots, Flight Attendants, Fleets, and Hubs.</li>
+              <li><b>High Throughput Initiative (with BCG):</b> Lead analyst on a $10M+ operational efficiency program optimizing Pilots, Flight Attendants, Aircraft (Shell), Fleets, and Hubs.</li>
               <li><b>Executive governance:</b> Owned enterprise KPIs tied to executive compensation, shared rewards, and Board of Directors reporting.</li>
             </ul>
           </div></div>
@@ -486,21 +510,24 @@
         </article>
       </div>
 
-      <!-- Core Stack Dock + Education -->
-      <div class="tools-row">
-        <div class="dock" id="stack-dock" aria-label="Core platforms and tools">
-          <span class="dock__item"><img src="assets/icons/snowflake.svg" width="20" height="20" alt="Snowflake"><span class="dock__tip">Snowflake</span></span>
-          <span class="dock__item"><img src="assets/icons/claude.svg" width="20" height="20" alt="Claude"><span class="dock__tip">Claude</span></span>
-          <span class="dock__item"><img src="assets/icons/python.svg" width="20" height="20" alt="Python"><span class="dock__tip">Python</span></span>
-          <span class="dock__item"><img src="assets/icons/gemini.svg" width="20" height="20" alt="Gemini"><span class="dock__tip">Gemini</span></span>
-          <span class="dock__item"><img src="assets/icons/airflow.svg" width="20" height="20" alt="Airflow"><span class="dock__tip">Airflow</span></span>
-          <span class="dock__item"><img src="assets/icons/tableau.svg" width="20" height="20" alt="Tableau"><span class="dock__tip">Tableau</span></span>
-          <span class="dock__item"><img src="assets/icons/swift.svg" width="20" height="20" alt="Swift"><span class="dock__tip">Swift</span></span>
-          <span class="dock__item"><img src="assets/icons/github.svg" width="20" height="20" alt="GitHub"><span class="dock__tip">GitHub</span></span>
-          <span class="dock__item"><img src="assets/icons/telegram.svg" width="20" height="20" alt="Telegram"><span class="dock__tip">Telegram</span></span>
-          <span class="dock__item"><img src="assets/icons/google-sheets.svg" width="20" height="20" alt="Google Sheets"><span class="dock__tip">Sheets</span></span>
+      <!-- Visible Named Tech Stack (AI + Data & Cloud) -->
+      <div class="stack-section">
+        <div class="stack-head">
+          <h3 class="stack-title">Tech stack</h3>
+          <span class="tools-edu">B.S. Economics, UT Dallas</span>
         </div>
-        <span class="tools-edu">B.S. Economics, UT Dallas</span>
+        <div class="stack-pills" aria-label="Core AI and data platforms">
+          <span class="spill spill--ai"><img src="assets/icons/claude.svg" width="18" height="18" alt=""><span>Claude</span></span>
+          <span class="spill spill--ai"><img src="assets/icons/gemini.svg" width="18" height="18" alt=""><span>Gemini</span></span>
+          <span class="spill"><img src="assets/icons/snowflake.svg" width="18" height="18" alt=""><span>Snowflake</span></span>
+          <span class="spill"><img src="assets/icons/python.svg" width="18" height="18" alt=""><span>Python</span></span>
+          <span class="spill"><img src="assets/icons/airflow.svg" width="18" height="18" alt=""><span>Airflow</span></span>
+          <span class="spill"><img src="assets/icons/tableau.svg" width="18" height="18" alt=""><span>Tableau</span></span>
+          <span class="spill"><img src="assets/icons/swift.svg" width="18" height="18" alt=""><span>Swift</span></span>
+          <span class="spill"><img src="assets/icons/github.svg" width="18" height="18" alt=""><span>GitHub</span></span>
+          <span class="spill"><img src="assets/icons/telegram.svg" width="18" height="18" alt=""><span>Telegram</span></span>
+          <span class="spill"><img src="assets/icons/google-sheets.svg" width="18" height="18" alt=""><span>Sheets</span></span>
+        </div>
       </div>
     </div>
   </section>

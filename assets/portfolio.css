@@ -18,6 +18,7 @@
   --green-soft: #e8f5ee;
   --green-bright: #198749;
   --green-glow: #5ee39a;
+  --cyan-glow: #38bdf8;
   --ink-dark-panel: rgba(255, 255, 255, 0.06);
   --ink-dark-muted: rgba(255, 255, 255, 0.68);
   --ink-dark-line: rgba(255, 255, 255, 0.13);
@@ -113,6 +114,13 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   color: var(--ink-soft); max-width: 44ch; text-wrap: pretty;
 }
 .hero__actions { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.hero__focus {
+  margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px;
+}
+.hero__focus span {
+  padding: 4px 10px; border-radius: 999px; background: var(--surface);
+  font-size: 12.5px; font-weight: 500; color: var(--ink-soft);
+}
 
 .hero__metrics {
   margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line);
@@ -180,6 +188,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   .avatar-stage { width: 162px; }
   .hero__sub { margin-inline: auto; font-size: 16.5px; }
   .hero__actions { justify-content: center; }
+  .hero__focus { justify-content: center; }
   .hero__metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px; padding-top: 14px; text-align: left;
@@ -305,17 +314,30 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .cliff-area { fill: rgba(94, 227, 154, 0.12); }
 .cliff-line { stroke: var(--green-glow); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Rocket 5-to-1 Compute Dollar Blocks (-80% Snowflake) */
-.blocks-stage { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-.blocks-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.cblock {
-  height: 36px; border-radius: 9px; display: grid; place-items: center;
-  font-size: 14px; font-weight: 600; will-change: transform, opacity;
+/* Rocket Snowflake Dual-Curve: Usage UP vs Cost DOWN */
+.viz-head-icon { display: inline-flex; align-items: center; gap: 6px; color: var(--bg); font-weight: 600; }
+.sf-legend {
+  display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
-.cblock b { font-weight: 600; }
-.cblock--keep { background: var(--bg); color: var(--ink); box-shadow: 0 4px 12px rgba(255, 255, 255, 0.16); }
-.cblock--drop { background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.55); border: 1px dashed rgba(255, 255, 255, 0.2); }
-.blocks-cap { font-size: 11.5px; color: var(--ink-dark-muted); }
+.sf-up { color: var(--cyan-glow); }
+.sf-down { color: var(--green-glow); }
+.sf-svg { width: 100%; height: 54px; overflow: visible; }
+.sf-usage-track { stroke: rgba(56, 189, 248, 0.2); stroke-width: 2; }
+.sf-usage-line { stroke: var(--cyan-glow); stroke-width: 2.5; stroke-linecap: round; }
+.sf-usage-pulse {
+  stroke: var(--bg); stroke-width: 2.5; stroke-linecap: round;
+  stroke-dasharray: 18 190; stroke-dashoffset: 208;
+  animation: curveFlow 2.6s linear infinite;
+}
+.sf-cost-track { stroke: rgba(94, 227, 154, 0.2); stroke-width: 2; }
+.sf-cost-line { stroke: var(--green-glow); stroke-width: 2.5; stroke-linecap: round; }
+.sf-cost-pulse {
+  stroke: var(--bg); stroke-width: 2.5; stroke-linecap: round;
+  stroke-dasharray: 18 190; stroke-dashoffset: 208;
+  animation: curveFlow 2.6s linear infinite 0.9s;
+}
+@keyframes curveFlow { to { stroke-dashoffset: 0; } }
 
 /* Redfin 12d -> 2d Calendar Dot Compression */
 .day-dots {
@@ -331,13 +353,40 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .rise-svg { width: 100%; height: 38px; overflow: visible; }
 .rise-line { stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; }
 
-/* Delta Flight Efficiency Arc */
-.delta-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+/* Delta High Throughput Initiative Arc + Crew & Plane */
+.delta-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .delta-big { font-size: 26px; font-weight: 600; letter-spacing: -0.035em; color: var(--green); font-variant-numeric: tabular-nums; line-height: 1; }
-.delta-head span { font-size: 13px; color: var(--ink-soft); font-weight: 500; }
-.delta-svg { width: 100%; height: 56px; overflow: visible; }
-.delta-track { stroke: rgba(29, 29, 31, 0.1); stroke-width: 2; stroke-dasharray: 4 5; }
+.delta-head span { font-size: 12.5px; color: var(--ink-soft); font-weight: 500; }
+.delta-arc-wrap { position: relative; width: 100%; height: 48px; }
+.delta-svg { width: 100%; height: 48px; overflow: visible; }
+.delta-track { stroke: rgba(29, 29, 31, 0.12); stroke-width: 2; stroke-dasharray: 4 5; }
 .delta-arc { stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+.delta-pulse {
+  stroke: var(--green-glow); stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 22 320; stroke-dashoffset: 342;
+  animation: deltaFlow 3s linear infinite;
+}
+@keyframes deltaFlow { to { stroke-dashoffset: 0; } }
+.delta-plane {
+  position: absolute; left: 50%; top: 4px; font-size: 16px; line-height: 1;
+  transform: translate(-50%, 0);
+  animation: planeGlide 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes planeGlide {
+  0%, 100% { transform: translate(-72px, 8px) rotate(-10deg); }
+  50% { transform: translate(56px, 0px) rotate(8deg); }
+}
+.delta-crew {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+  padding-top: 2px;
+}
+.delta-crew span {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px; background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 12px; font-weight: 500; color: var(--ink);
+}
 
 /* CVE 6x Rising Vertical Money Columns */
 .cols-stage {
@@ -498,30 +547,34 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   .dad-photos img { height: 84px; }
 }
 
-/* Core Stack Dock */
-.tools-row {
-  margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px;
+/* Visible Named Tech Stack (Claude, Gemini, Snowflake, etc.) */
+.stack-section {
+  margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 12px;
 }
+.stack-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px;
+}
+.stack-title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
 .tools-edu { font-size: 13.5px; font-weight: 500; color: var(--muted); }
-.dock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.dock__item {
-  position: relative; width: 40px; height: 40px; border-radius: 10px;
-  background: var(--surface); display: grid; place-items: center;
-  transition: transform 180ms var(--ease-out), background-color 160ms var(--ease-out);
+.stack-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.spill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 13px; border-radius: 12px; background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13.5px; font-weight: 500; color: var(--ink);
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
-.dock__item img { width: 20px; height: 20px; object-fit: contain; }
+.spill--ai {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-card);
+  font-weight: 600;
+}
+.spill img { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
 @media (hover: hover) and (pointer: fine) {
-  .dock__item:hover { background: var(--surface-hover); z-index: 2; }
-  .dock__item:hover .dock__tip { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  .spill:hover { background: var(--surface-hover); }
+  .spill--ai:hover { background: var(--surface); }
 }
-.dock__tip {
-  position: absolute; bottom: calc(100% + 7px); left: 50%;
-  transform: translateX(-50%) translateY(4px) scale(0.95); transform-origin: bottom center;
-  padding: 4px 8px; border-radius: 6px; background: var(--ink); color: var(--bg);
-  font-size: 11.5px; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none;
-  transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
-}
-.dock.is-warm .dock__tip { transition-duration: 0ms; }
 
 /* ----------------------------------------------------------- Minimal Single-Row Footer */
 .foot { padding: 18px 0 22px; background: var(--bg); border-top: 1px solid var(--line); }
@@ -606,7 +659,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 /* ----------------------------------------------------------- Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
-  [data-hero-in], .avatar-bust, .avatar-ring, .proto-pulse { animation: none !important; }
-  .cblock--drop { opacity: 0.2; }
+  [data-hero-in], .avatar-bust, .avatar-ring, .proto-pulse, .sf-usage-pulse, .sf-cost-pulse, .delta-pulse, .delta-plane { animation: none !important; }
   .ddot--fade { opacity: 0.25; }
 }
