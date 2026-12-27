@@ -26,6 +26,7 @@
     <a class="nav__brand" href="#top">Khan Lee</a>
     <nav class="nav__links" aria-label="Primary">
       <a href="#impact">Impact</a>
+      <a href="#message">Message</a>
       <a href="#builds">Builds</a>
     </nav>
   </div>
@@ -259,7 +260,7 @@
           </div></div>
         </article>
 
-        <!-- 3. Delta Air Lines: High Throughput Initiative (Pilots, Flight Attendants & Plane) -->
+        <!-- 3. Delta Air Lines: High Throughput Initiative (Two-Hop Landing Arc + Crew & Plane Side by Side) -->
         <article class="imp-card" data-role-card data-open="false">
           <button type="button" class="imp-card__trigger" aria-expanded="false">
             <div class="imp-card__top">
@@ -278,21 +279,21 @@
                 <strong class="delta-big" data-scrub-num="0,10,$,,M+">$10M+</strong>
                 <span>High Throughput Initiative (BCG)</span>
               </div>
-              <div class="delta-arc-wrap">
-                <svg class="delta-svg" viewBox="0 0 320 48" fill="none">
-                  <path class="delta-track" d="M18 40 Q160 0 302 40"/>
-                  <path class="delta-arc" data-scrub-stroke d="M18 40 Q160 0 302 40"/>
-                  <path class="delta-pulse" d="M18 40 Q160 0 302 40"/>
-                  <circle cx="18" cy="40" r="3.5" fill="#1d1d1f"/>
-                  <circle cx="160" cy="20" r="3.5" fill="#146c3a"/>
-                  <circle cx="302" cy="40" r="4" fill="#146c3a"/>
+              <div class="delta-flight">
+                <svg class="delta-svg" viewBox="0 0 360 66" fill="none">
+                  <path class="delta-track" d="M16 44 Q98 4 180 44 Q262 4 344 44"/>
+                  <path class="delta-arc" data-scrub-stroke d="M16 44 Q98 4 180 44 Q262 4 344 44"/>
+                  <circle cx="16" cy="44" r="4" fill="#1d1d1f"/>
+                  <circle cx="344" cy="44" r="4.5" fill="#146c3a"/>
+                  <g class="delta-plane" transform="translate(98 24)">
+                    <path d="M9.5 0c0-.9-.9-1.5-2.6-1.5H2.8L-2.1-8.2H-4.2l2.1 6.7H-6.1l-1.9-2.4H-9.4l1.1 3.9-1.1 3.9h1.4l1.9-2.4h4l-2.1 6.7h2.1l4.9-6.7h4.1C8.6 1.5 9.5.9 9.5 0z" fill="#1d1d1f"/>
+                  </g>
                 </svg>
-                <span class="delta-plane" aria-hidden="true">✈️</span>
+                <span class="delta-hub">High Throughput</span>
               </div>
               <div class="delta-crew">
-                <span>👨‍✈️ Pilots</span>
-                <span>👩‍✈️ Flight Attendants</span>
-                <span>✈️ Plane (Shell)</span>
+                <span class="delta-crew__pair">👨‍✈️ Pilots &amp; 👩‍✈️ Flight Attendants</span>
+                <span class="delta-crew__plane">✈️ Plane (Shell)</span>
               </div>
             </div>
 
@@ -368,6 +369,35 @@
             </ul>
           </div></div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mid-Page Direct Message Composer (Zero Spam, Instant Pre-Filled Email) -->
+  <section class="msg-band" id="message" aria-labelledby="msg-h">
+    <div class="wrap">
+      <div class="msg-card">
+        <div class="msg-head">
+          <h2 class="msg-title" id="msg-h">Message me</h2>
+          <p class="msg-sub">Pick a topic to open a pre-filled email, or copy my address directly.</p>
+        </div>
+
+        <div class="msg-topics" role="group" aria-label="Message topic">
+          <button type="button" class="mtopic is-active" data-topic="Leadership role">Leadership role</button>
+          <button type="button" class="mtopic" data-topic="Contract &amp; advisory">Contract &amp; advisory</button>
+          <button type="button" class="mtopic" data-topic="Say hello">Say hello</button>
+        </div>
+
+        <form class="msg-form" id="msg-form">
+          <label class="sr-only" for="msg-note">Optional short note</label>
+          <input class="msg-input" id="msg-note" type="text" maxlength="240" placeholder="Optional note (role, project, timeline)..." autocomplete="off">
+          <div class="msg-actions">
+            <button type="submit" class="btn btn--primary">Send email</button>
+            <button type="button" class="btn btn--secondary" id="msg-copy" data-email="kltxmail@gmail.com">
+              <span class="btn__label" id="msg-copy-label">Copy email</span>
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </section>

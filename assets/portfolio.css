@@ -54,6 +54,10 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 500;
 }
 .skip-link:focus { top: 12px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 
 .wrap { width: min(100% - 48px, 1180px); margin-inline: auto; }
 @media (max-width: 639px) { .wrap { width: calc(100% - 32px); } }
@@ -353,39 +357,46 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .rise-svg { width: 100%; height: 38px; overflow: visible; }
 .rise-line { stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; }
 
-/* Delta High Throughput Initiative Arc + Crew & Plane */
+/* Delta High Throughput Initiative: Two-Hop Take-Off -> Landing -> Take-Off -> Landing */
 .delta-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .delta-big { font-size: 26px; font-weight: 600; letter-spacing: -0.035em; color: var(--green); font-variant-numeric: tabular-nums; line-height: 1; }
 .delta-head span { font-size: 12.5px; color: var(--ink-soft); font-weight: 500; }
-.delta-arc-wrap { position: relative; width: 100%; height: 48px; }
-.delta-svg { width: 100%; height: 48px; overflow: visible; }
-.delta-track { stroke: rgba(29, 29, 31, 0.12); stroke-width: 2; stroke-dasharray: 4 5; }
-.delta-arc { stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
-.delta-pulse {
-  stroke: var(--green-glow); stroke-width: 3; stroke-linecap: round;
-  stroke-dasharray: 22 320; stroke-dashoffset: 342;
-  animation: deltaFlow 3s linear infinite;
+
+.delta-flight { position: relative; width: 100%; height: 68px; }
+.delta-svg { display: block; width: 100%; height: 64px; overflow: visible; }
+.delta-track { stroke: rgba(29, 29, 31, 0.13); stroke-width: 2; stroke-dasharray: 4 5; }
+.delta-arc { stroke: var(--green); stroke-width: 2.8; stroke-linecap: round; }
+
+.delta-hub {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  padding: 2px 9px; border-radius: 999px;
+  background: var(--green-soft); color: var(--green);
+  box-shadow: 0 0 0 2px var(--surface);
+  font-size: 10px; font-weight: 600; white-space: nowrap; letter-spacing: -0.01em;
+  animation: hubPulse 4.6s ease-in-out infinite;
 }
-@keyframes deltaFlow { to { stroke-dashoffset: 0; } }
+@keyframes hubPulse {
+  0%, 38%, 62%, 100% { transform: translateX(-50%) scale(1); }
+  48% { transform: translateX(-50%) scale(1.07); }
+}
+
 .delta-plane {
-  position: absolute; left: 50%; top: 4px; font-size: 16px; line-height: 1;
-  transform: translate(-50%, 0);
-  animation: planeGlide 3.4s ease-in-out infinite;
-  pointer-events: none;
+  pointer-events: none; will-change: transform, opacity;
 }
-@keyframes planeGlide {
-  0%, 100% { transform: translate(-72px, 8px) rotate(-10deg); }
-  50% { transform: translate(56px, 0px) rotate(8deg); }
-}
+
 .delta-crew {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
-  padding-top: 2px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  flex-wrap: nowrap; padding-top: 2px;
 }
 .delta-crew span {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 10px; border-radius: 999px; background: var(--bg);
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 8px; border-radius: 999px; background: var(--bg);
   box-shadow: inset 0 0 0 1px var(--line);
-  font-size: 12px; font-weight: 500; color: var(--ink);
+  font-size: 11px; font-weight: 500; color: var(--ink); white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .delta-crew { gap: 4px; }
+  .delta-crew span { font-size: 10px; padding: 3px 6px; }
 }
 
 /* CVE 6x Rising Vertical Money Columns */
@@ -418,6 +429,52 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   list-style: none; display: grid; gap: 8px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft);
 }
 .imp-bullets b { color: var(--ink); font-weight: 600; }
+
+/* ----------------------------------------------------------- Mid-Page Message Composer */
+.msg-band { padding: 26px 0 6px; background: var(--bg); }
+.msg-card {
+  max-width: 780px; margin-inline: auto; padding: 22px 24px; border-radius: 22px;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+}
+.msg-head { display: grid; gap: 4px; }
+.msg-title { margin: 0; font-size: clamp(21px, 2.3vw, 26px); font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+.msg-sub { margin: 0; font-size: 14.5px; color: var(--ink-soft); text-wrap: pretty; }
+.msg-topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.mtopic {
+  min-height: 36px; padding: 0 14px; border-radius: 999px;
+  background: var(--bg); color: var(--ink-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13.5px; font-weight: 500;
+  transition: transform 150ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.mtopic:active { transform: scale(0.97); }
+.mtopic.is-active { background: var(--ink); color: var(--bg); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .mtopic:not(.is-active):hover { background: var(--surface-hover); color: var(--ink); }
+}
+.msg-form {
+  width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+}
+.msg-input {
+  flex: 1 1 260px; min-height: 44px; padding: 0 16px; border-radius: 980px;
+  border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
+  font: inherit; font-size: 15px; outline: none;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.msg-input::placeholder { color: var(--muted); }
+.msg-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.1); }
+.msg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.msg-actions .btn--secondary { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .msg-actions .btn--secondary:hover { background: var(--surface-hover); }
+}
+@media (max-width: 520px) {
+  .msg-card { padding: 18px 16px; }
+  .msg-input { width: 100%; flex-basis: 100%; font-size: 16px; }
+  .msg-actions { width: 100%; }
+  .msg-actions .btn { flex: 1 1 0; }
+}
 
 /* ----------------------------------------------------------- Living Motion Builds */
 .bento {
@@ -659,6 +716,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 /* ----------------------------------------------------------- Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
-  [data-hero-in], .avatar-bust, .avatar-ring, .proto-pulse, .sf-usage-pulse, .sf-cost-pulse, .delta-pulse, .delta-plane { animation: none !important; }
+  [data-hero-in], .avatar-bust, .avatar-ring, .proto-pulse, .sf-usage-pulse, .sf-cost-pulse, .delta-hub { animation: none !important; }
   .ddot--fade { opacity: 0.25; }
 }

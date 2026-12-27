@@ -257,7 +257,62 @@ const init = () => {
     }
   }
 
-  // 2. Spring-Smoothed 2-Layer 3D Portrait Parallax (gsap.quickTo)
+  // 2. Delta Two-Hop Flight Motion (Dot 1 -> Land at High Throughput Hub -> Take off -> Land at Dot 3)
+  // Animated inside the exact SVG viewBox (360x66) so the plane tracks every pixel of the arc at any width.
+  const deltaFlight = document.querySelector('.delta-flight');
+  const deltaPlane = deltaFlight?.querySelector('.delta-plane');
+  if (deltaFlight && deltaPlane) {
+    const placePlane = (t) => {
+      // Hop 1: (16,44) -> ctrl (98,4) -> (180,44); Hop 2: (180,44) -> ctrl (262,4) -> (344,44)
+      let x, y, dx, dy;
+      if (t <= 0.44) {
+        const u = t / 0.44;
+        const m = 1 - u;
+        x = m * m * 16 + 2 * m * u * 98 + u * u * 180;
+        y = m * m * 44 + 2 * m * u * 4 + u * u * 44;
+        dx = 2 * m * (98 - 16) + 2 * u * (180 - 98);
+        dy = 2 * m * (4 - 44) + 2 * u * (44 - 4);
+      } else if (t <= 0.56) {
+        // Brief High Throughput turnaround right above the center hub
+        x = 180; y = 38; dx = 1; dy = 0;
+      } else {
+        const u = Math.min(1, (t - 0.56) / 0.44);
+        const m = 1 - u;
+        x = m * m * 180 + 2 * m * u * 262 + u * u * 344;
+        y = m * m * 44 + 2 * m * u * 4 + u * u * 44;
+        dx = 2 * m * (262 - 180) + 2 * u * (344 - 262);
+        dy = 2 * m * (4 - 44) + 2 * u * (44 - 4);
+      }
+      const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+      const alpha = t < 0.05 ? t / 0.05 : t > 0.94 ? (1 - t) / 0.06 : 1;
+      deltaPlane.setAttribute('opacity', alpha.toFixed(2));
+      deltaPlane.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - 4).toFixed(1)}) rotate(${deg.toFixed(1)})`);
+    };
+
+    if (reduced) {
+      placePlane(0.26);
+    } else {
+      let flightVisible = true;
+      let startTs = performance.now();
+      const DURATION = 4600;
+      const ioFlight = new IntersectionObserver((entries) => {
+        flightVisible = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.05 });
+      ioFlight.observe(deltaFlight);
+
+      const stepFlight = (now) => {
+        if (flightVisible && !document.hidden) {
+          const progress = ((now - startTs) % DURATION) / DURATION;
+          placePlane(progress);
+        }
+        requestAnimationFrame(stepFlight);
+      };
+      placePlane(0.24);
+      requestAnimationFrame(stepFlight);
+    }
+  }
+
+  // 3. Spring-Smoothed 2-Layer 3D Portrait Parallax (gsap.quickTo)
   const avatarCard = document.getElementById('avatar-card');
   const avatarStage = document.getElementById('avatar-stage');
   const avatarBust = document.getElementById('avatar-bust');
@@ -511,26 +566,49 @@ const init = () => {
     if (e.key === 'Escape') closeSheet();
   });
 
-  // 8. Copy email with blur-masked crossfade
-  const copyBtn = document.getElementById('copy-email');
-  const copyLabel = document.getElementById('copy-email-label');
-  const swapLabel = (text) => {
-    if (!copyLabel) return;
-    copyLabel.classList.add('is-swapping');
-    setTimeout(() => {
-      copyLabel.textContent = text;
-      copyLabel.classList.remove('is-swapping');
-    }, 100);
+  // 8. Copy email with blur-masked crossfade + Mid-Page Message Composer
+  const wireCopyBtn = (btn, labelEl, defaultText) => {
+    if (!btn || !labelEl) return;
+    const swap = (text) => {
+      labelEl.classList.add('is-swapping');
+      setTimeout(() => {
+        labelEl.textContent = text;
+        labelEl.classList.remove('is-swapping');
+      }, 100);
+    };
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        swap(`Copied: ${email}`);
+        setTimeout(() => swap(defaultText), 2600);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
   };
-  copyBtn?.addEventListener('click', async () => {
-    const email = copyBtn.dataset.email;
-    try {
-      await navigator.clipboard.writeText(email);
-      swapLabel(`Copied: ${email}`);
-      setTimeout(() => swapLabel('Email'), 2600);
-    } catch {
-      window.location.href = `mailto:${email}`;
-    }
+  wireCopyBtn(document.getElementById('copy-email'), document.getElementById('copy-email-label'), 'Email');
+  wireCopyBtn(document.getElementById('msg-copy'), document.getElementById('msg-copy-label'), 'Copy email');
+
+  // Mid-Page Message Topic Picker + Pre-Filled Email Composer
+  let selectedTopic = 'Leadership role';
+  const topicBtns = [...document.querySelectorAll('[data-topic]')];
+  topicBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedTopic = btn.dataset.topic;
+      topicBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+    });
+  });
+  const msgForm = document.getElementById('msg-form');
+  const msgInput = document.getElementById('msg-note');
+  msgForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const note = (msgInput?.value || '').trim();
+    const subject = encodeURIComponent(`${selectedTopic} — via khanmlee.com`);
+    const bodyText = note
+      ? `Hi Khan,\n\n${note}\n\nBest,`
+      : `Hi Khan,\n\nReaching out regarding ${selectedTopic.toLowerCase()} after seeing your portfolio at khanmlee.com.\n\nBest,`;
+    window.location.href = `mailto:kltxmail@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
   });
 };
 
