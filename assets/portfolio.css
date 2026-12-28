@@ -513,6 +513,107 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 
 /* Interactive Car Price Calculator */
+/* Flagship Scroll-Driven iMessage Hub (MCP) Tile */
+.tile--imsg-hub {
+  background: linear-gradient(155deg, #f8faff 0%, #f2f5fb 55%, #eef7f2 100%);
+  min-height: 220px;
+}
+.imsg-head {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 14px;
+}
+.imsg-tag {
+  padding: 5px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85); color: var(--ink-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.stage--imsg {
+  margin-top: 14px; padding: 18px 20px 14px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 8px 24px -16px rgba(29, 29, 31, 0.14);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.imsg-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(36px, 96px) minmax(0, 1fr) minmax(36px, 96px) minmax(0, 1fr);
+  align-items: center; justify-items: center; gap: 8px;
+}
+.imsg-node {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  will-change: transform, opacity;
+}
+.imsg-node__label {
+  font-size: 13px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink);
+  white-space: nowrap;
+}
+.imsg-appgrid {
+  display: grid; grid-template-columns: repeat(2, 32px); gap: 5px;
+  padding: 5px; border-radius: 14px;
+  background: rgba(245, 247, 252, 0.9);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.imsg-app {
+  width: 32px; height: 32px; border-radius: 9px;
+  display: grid; place-items: center;
+  box-shadow: 0 3px 8px -3px rgba(0, 0, 0, 0.22);
+}
+.imsg-app--claude { background: linear-gradient(180deg, #e88662, #c66242); }
+.imsg-app--gemini { background: linear-gradient(180deg, #4c94ff, #9060f6); }
+.imsg-app--chatgpt { background: linear-gradient(180deg, #18be92, #0e906e); }
+.imsg-app--cursor { background: linear-gradient(180deg, #2c313e, #12151c); }
+
+.imsg-hub-icon, .imsg-green-icon {
+  position: relative; display: grid; place-items: center;
+  filter: drop-shadow(0 8px 14px rgba(24, 34, 58, 0.16));
+}
+.imsg-247 {
+  position: absolute; right: -8px; bottom: -4px;
+  padding: 2px 7px; border-radius: 999px;
+  background: #22c55e; color: #ffffff;
+  border: 2px solid #ffffff;
+  font-size: 10px; font-weight: 700; letter-spacing: -0.01em;
+}
+.imsg-pill {
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+}
+.imsg-pill--mcp { background: #007aff; color: #ffffff; }
+.imsg-pill--ollama { background: var(--surface); color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--line); }
+.imsg-pill--sent { background: var(--green-soft); color: var(--green); }
+
+.imsg-conduit { width: 100%; max-width: 96px; height: 36px; overflow: visible; }
+.imsg-track { stroke: rgba(29, 29, 31, 0.12); stroke-width: 2.2; stroke-linecap: round; }
+.imsg-line { stroke-width: 2.6; stroke-linecap: round; }
+.imsg-line--blue { stroke: #007aff; }
+.imsg-line--green { stroke: #28cd41; }
+.imsg-pulse {
+  stroke-width: 3.4; stroke-linecap: round;
+  stroke-dasharray: 14 90; stroke-dashoffset: 104;
+  animation: imsgSignal 2.1s linear infinite;
+}
+.imsg-pulse--blue { stroke: #60a5fa; }
+.imsg-pulse--green { stroke: #4ade80; animation-delay: 0.55s; }
+.tile:not(.is-visible) .imsg-pulse { animation-play-state: paused; }
+@keyframes imsgSignal { to { stroke-dashoffset: 0; } }
+
+.imsg-footer-chips {
+  display: flex; flex-wrap: wrap; gap: 6px; padding-right: 40px;
+}
+.imsg-footer-chips span {
+  font-size: 11.5px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
+  background: var(--surface); color: var(--ink-soft);
+}
+@media (max-width: 640px) {
+  .stage--imsg { padding: 14px 12px; }
+  .imsg-flow { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr); gap: 4px; }
+  .imsg-node__label { font-size: 11.5px; }
+  .imsg-hub-icon svg, .imsg-green-icon svg { width: 44px; height: 44px; }
+  .imsg-appgrid { grid-template-columns: repeat(2, 26px); gap: 4px; padding: 4px; }
+  .imsg-app { width: 26px; height: 26px; border-radius: 7px; }
+  .imsg-app svg { width: 17px; height: 17px; }
+}
+
 .stage--car {
   margin-top: 14px; padding: 12px 14px; border-radius: 14px;
   background: var(--bg); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card);
@@ -716,6 +817,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 /* ----------------------------------------------------------- Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
-  [data-hero-in], .avatar-bust, .avatar-ring, .proto-pulse, .sf-usage-pulse, .sf-cost-pulse, .delta-hub { animation: none !important; }
+  [data-hero-in], .avatar-bust, .avatar-ring, .proto-pulse, .imsg-pulse, .sf-usage-pulse, .sf-cost-pulse, .delta-hub { animation: none !important; }
   .ddot--fade { opacity: 0.25; }
 }

@@ -1,5 +1,23 @@
 /* khanmlee.com — Scroll-Driven Money Tickers, Compute Reduction, Flight Arc & Interactive Demos */
 const DETAILS = {
+  'imessage-hub': {
+    tag: 'Open Source · macOS MCP Server & 24/7 Local Daemon',
+    title: 'iMessage Hub',
+    imsgBanner: true,
+    lead: 'A 24/7 local macOS iMessage MCP server, shared SQLite + Markdown memory vault, and prompt-injection-hardened approval gateway connecting Antigravity, Claude, Cursor, Codex, ChatGPT, and Gemini to iMessage.',
+    points: [
+      'Pennies a month or $0 local: runs 24/7 on a MacBook kept awake with Amphetamine using Gemini 3.1 Flash-Lite (~$0.05/mo, private Paid Tier) or toggles to 100% local Ollama in one click.',
+      '19 MCP tools across every AI client: read/search threads with Apple Contact resolution, extract calendar events & reminders, retain shared context, and draft/send via imsg.',
+      'Defense-in-depth security: local 2FA/OTP redaction, zero-tool quarantined background extraction, SHA-256 draft verification, and a session-aware send gate that forces a native macOS approval dialog whenever external texts were read.',
+      'One-command install: `curl -fsSL https://raw.githubusercontent.com/khanimation/imessage-hub/main/install.sh | bash` + universal Agent Skill (`npx skills add khanimation/imessage-hub`).',
+    ],
+    stat: '19 MCP tools · 6 AI clients auto-configured · ~$0.05/mo on Gemini or $0 local Ollama.',
+    stack: ['Python', 'MCP', 'Gemini 3.1 Flash-Lite', 'Ollama', 'Claude', 'Cursor', 'Codex', 'SQLite FTS5', 'macOS'],
+    links: [
+      { label: 'View on GitHub', href: 'https://github.com/khanimation/imessage-hub', primary: true },
+      { label: 'Watch LinkedIn Demo', href: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7543145059781652480/' },
+    ],
+  },
   'car-garage': {
     tag: 'Web, Native Swift iOS, Multimodal Bot',
     title: 'Out-the-Door Car Calculator & Garage Bot',
@@ -254,6 +272,36 @@ const init = () => {
           }
         );
       });
+
+      // I. iMessage Hub scroll-driven left -> right wave (Your AI Apps -> 24/7 Local Hub MCP -> iMessage Delivered)
+      const imsgFlow = document.querySelector('[data-imsg-flow]');
+      if (imsgFlow) {
+        const card = imsgFlow.closest('.tile') || imsgFlow;
+        const steps = imsgFlow.querySelectorAll('[data-imsg-step]');
+        const delivered = imsgFlow.querySelector('[data-imsg-delivered]');
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 92%',
+            end: 'top 38%',
+            scrub: 0.45,
+          },
+        });
+        tl.fromTo(
+          steps,
+          { y: 22, opacity: 0.32, scale: 0.92 },
+          { y: 0, opacity: 1, scale: 1, stagger: 0.22, ease: 'power2.out' },
+          0
+        );
+        if (delivered) {
+          tl.fromTo(
+            delivered,
+            { scale: 0.8, opacity: 0 },
+            { scale: 1, opacity: 1, ease: 'back.out(1.6)' },
+            0.55
+          );
+        }
+      }
     }
   }
 
@@ -454,7 +502,22 @@ const init = () => {
     const d = DETAILS[id];
     if (!d || !backdrop) return;
     lastTrigger = trigger;
-    if (d.chartBanner) {
+    if (d.imsgBanner) {
+      heroWrap.innerHTML = `
+        <div class="sheet__banner" style="background:linear-gradient(135deg,#f4f7ff 0%,#eef7f2 100%)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+            <span class="sheet__banner-num" style="color:#007aff;font-size:28px">24/7 Local MCP</span>
+            <span style="padding:5px 12px;border-radius:999px;background:#e8f5ee;color:#146c3a;font-size:12.5px;font-weight:600">~$0.05/mo or $0 local</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:8px">
+            <span style="padding:8px 14px;border-radius:12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.06);font-weight:600;font-size:13.5px;color:#1d1d1f">Claude · Gemini · ChatGPT · Cursor</span>
+            <span style="color:#007aff;font-weight:700">→</span>
+            <span style="padding:8px 14px;border-radius:12px;background:#1d1d1f;color:#fff;font-weight:600;font-size:13.5px">24/7 Hub · MCP</span>
+            <span style="color:#28cd41;font-weight:700">→</span>
+            <span style="padding:8px 14px;border-radius:12px;background:#28cd41;color:#fff;font-weight:600;font-size:13.5px">iMessage ✓</span>
+          </div>
+        </div>`;
+    } else if (d.chartBanner) {
       heroWrap.innerHTML = `
         <div class="sheet__banner">
           <span class="sheet__banner-num">−33 lb</span>
