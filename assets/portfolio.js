@@ -219,7 +219,7 @@ const init = () => {
         );
       });
 
-      // E. Scroll-scrubbed SVG stroke draws (FedEx cost cliff, Snowflake Usage/Cost X, Redfin +40% curve, Delta High Throughput arc, Grade climb, Health curve)
+      // E. Scroll-scrubbed SVG stroke draws (FedEx cost cliff, Snowflake Usage/Cost X, Redfin +40% curve, Delta High Throughput arc, iMessage conduits, Grade climb, Health curve)
       document.querySelectorAll('[data-scrub-stroke]').forEach((path) => {
         const len = typeof path.getTotalLength === 'function' ? path.getTotalLength() : 320;
         const card = path.closest('.imp-card, .tile') || path;
@@ -229,26 +229,27 @@ const init = () => {
           ease: 'none',
           scrollTrigger: {
             trigger: card,
-            start: 'top 96%',
-            end: card.classList.contains('imp-card') ? 'top 62%' : 'top 50%',
+            start: 'top 94%',
+            end: 'top 58%',
             scrub: 0.4,
           },
         });
       });
 
-      // G. Subtle scroll-scrubbed kinetic lift on Track Record cards & Build tiles
-      document.querySelectorAll('.imp-card, [data-motion-card]').forEach((card, idx) => {
+      // G. Uniform top-down scroll cadence across Track Record, Message composer & Built cards
+      document.querySelectorAll('.imp-card, .msg-card, [data-motion-card]').forEach((card) => {
         gsap.fromTo(
           card,
-          { y: 20 + (idx % 2) * 10 },
+          { y: 26, scale: 0.985 },
           {
             y: 0,
+            scale: 1,
             ease: 'none',
             scrollTrigger: {
               trigger: card,
-              start: 'top 96%',
-              end: 'top 64%',
-              scrub: 0.5,
+              start: 'top 95%',
+              end: 'top 62%',
+              scrub: 0.45,
             },
           }
         );
@@ -256,7 +257,7 @@ const init = () => {
 
       // H. Off the Clock 3-photo opposing vertical parallax
       document.querySelectorAll('[data-parallax-y]').forEach((img) => {
-        const dy = parseFloat(img.dataset.parallaxY) || 10;
+        const dy = parseFloat(img.dataset.parallaxY) || 8;
         gsap.fromTo(
           img,
           { y: dy },
@@ -283,20 +284,20 @@ const init = () => {
           scrollTrigger: {
             trigger: card,
             start: 'top 92%',
-            end: 'top 38%',
+            end: 'top 48%',
             scrub: 0.45,
           },
         });
         tl.fromTo(
           steps,
-          { y: 22, opacity: 0.32, scale: 0.92 },
+          { y: 18, opacity: 0.35, scale: 0.93 },
           { y: 0, opacity: 1, scale: 1, stagger: 0.22, ease: 'power2.out' },
           0
         );
         if (delivered) {
           tl.fromTo(
             delivered,
-            { scale: 0.8, opacity: 0 },
+            { scale: 0.82, opacity: 0 },
             { scale: 1, opacity: 1, ease: 'back.out(1.6)' },
             0.55
           );

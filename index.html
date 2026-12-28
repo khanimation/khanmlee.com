@@ -70,7 +70,7 @@
             <dd data-count-to="80" data-prefix="−" data-suffix="%">−80%</dd>
           </div>
           <div class="metric">
-            <dt>FedEx error spend cut</dt>
+            <dt>FedEx spend cut</dt>
             <dd data-count-to="91" data-prefix="−" data-suffix="%">−91%</dd>
           </div>
           <div class="metric">
@@ -411,14 +411,17 @@
       </div>
 
       <div class="bento">
-        <!-- 0. Flagship Full-Width Scroll-Driven Flow: iMessage Hub (MCP) -->
-        <article class="tile tile--full tile--imsg-hub" data-detail="imessage-hub" data-motion-card tabindex="0" role="button" aria-label="Open iMessage Hub 24/7 local macOS MCP server details">
-          <div class="tile__head imsg-head">
-            <div>
+        <!-- 0. Flagship Scroll-Driven Flow: iMessage Hub (MCP) -->
+        <article class="tile tile--imsg-hub" data-detail="imessage-hub" data-motion-card tabindex="0" role="button" aria-label="Open iMessage Hub 24/7 local macOS MCP server details">
+          <div class="tile__top">
+            <div class="tile__head">
               <h3 class="tile__title">iMessage Hub</h3>
-              <p class="tile__desc">24/7 local macOS iMessage MCP server — ~$0.05/mo on Gemini or $0 on local Ollama</p>
+              <p class="tile__desc">24/7 local macOS iMessage MCP server — ~$0.05/mo on Gemini or $0 on Ollama</p>
             </div>
-            <span class="imsg-tag">Open Source · 19 MCP Tools</span>
+            <div class="tile__right">
+              <span class="tile__tag">19 MCP tools</span>
+              <span class="tile__plus" aria-hidden="true">+</span>
+            </div>
           </div>
 
           <div class="stage stage--imsg" aria-hidden="true">
@@ -428,7 +431,7 @@
                 <div class="imsg-appgrid">
                   <!-- Claude -->
                   <span class="imsg-app imsg-app--claude" title="Claude">
-                    <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+                    <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
                       <g stroke="#fff8f2" stroke-width="2.1" stroke-linecap="round">
                         <line x1="16" y1="6" x2="16" y2="12"/><line x1="16" y1="20" x2="16" y2="26"/>
                         <line x1="6" y1="16" x2="12" y2="16"/><line x1="20" y1="16" x2="26" y2="16"/>
@@ -440,13 +443,13 @@
                   </span>
                   <!-- Gemini -->
                   <span class="imsg-app imsg-app--gemini" title="Gemini">
-                    <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+                    <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
                       <path d="M16 5 L18.6 13.4 L27 16 L18.6 18.6 L16 27 L13.4 18.6 L5 16 L13.4 13.4 Z" fill="#ffffff"/>
                     </svg>
                   </span>
                   <!-- ChatGPT -->
                   <span class="imsg-app imsg-app--chatgpt" title="ChatGPT">
-                    <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+                    <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
                       <circle cx="16" cy="10.8" r="4.2" stroke="#fff" stroke-width="1.8"/>
                       <circle cx="20.5" cy="13.4" r="4.2" stroke="#fff" stroke-width="1.8"/>
                       <circle cx="20.5" cy="18.6" r="4.2" stroke="#fff" stroke-width="1.8"/>
@@ -458,7 +461,7 @@
                   </span>
                   <!-- Cursor -->
                   <span class="imsg-app imsg-app--cursor" title="Cursor">
-                    <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+                    <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
                       <polygon points="16,5 25.5,10.5 16,16 6.5,10.5" fill="#f3f6ff"/>
                       <polygon points="6.5,10.5 16,16 16,27 6.5,21.5" fill="#a7b2c7"/>
                       <polygon points="25.5,10.5 25.5,21.5 16,27 16,16" fill="#707c92"/>
@@ -481,7 +484,7 @@
               <!-- Center: 24/7 Local Hub (MCP) -->
               <div class="imsg-node imsg-node--hub" data-imsg-step="1">
                 <div class="imsg-hub-icon">
-                  <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+                  <svg viewBox="0 0 64 64" width="50" height="50" fill="none">
                     <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#hubGrad)"/>
                     <rect x="14" y="16" width="36" height="23" rx="3.5" fill="#f2f6ff"/>
                     <rect x="16.5" y="18.5" width="31" height="18" rx="2" fill="#202a40"/>
@@ -510,7 +513,7 @@
               <!-- Right: Apple iMessage + Delivered Bubble -->
               <div class="imsg-node imsg-node--msg" data-imsg-step="2">
                 <div class="imsg-green-icon">
-                  <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+                  <svg viewBox="0 0 64 64" width="50" height="50" fill="none">
                     <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#imsgGrad)"/>
                     <ellipse cx="32" cy="30" rx="18" ry="14" fill="#ffffff"/>
                     <polygon points="22,38 15,46 30,42" fill="#ffffff"/>
@@ -525,84 +528,102 @@
                 <span class="imsg-pill imsg-pill--sent" data-imsg-delivered>Delivered ✓</span>
               </div>
             </div>
-
-            <div class="imsg-footer-chips">
-              <span>Prompt-injection &amp; 2FA protected</span>
-              <span>Shared SQLite + Markdown memory</span>
-              <span>One-command macOS install</span>
-            </div>
           </div>
-          <span class="tile__plus" aria-hidden="true">+</span>
+
+          <div class="tile__chips" aria-hidden="true">
+            <span>2FA &amp; injection protected</span>
+            <span>SQLite + Markdown memory</span>
+          </div>
         </article>
 
         <!-- 1. Interactive Live Car Price Calculator -->
         <article class="tile tile--car" data-detail="car-garage" data-motion-card tabindex="0" role="button" aria-label="Open Out-the-Door Car Price Calculator and Garage Bot details">
-          <div class="tile__head">
-            <div>
+          <div class="tile__top">
+            <div class="tile__head">
               <h3 class="tile__title">Car Price Calculator</h3>
-              <p class="tile__desc">50-state web app, Swift iOS, and Garage Bot</p>
+              <p class="tile__desc">50-state web app, Swift iOS, and Telegram Garage Bot</p>
+            </div>
+            <div class="tile__right">
+              <span class="tile__tag">Live app</span>
+              <span class="tile__plus" aria-hidden="true">+</span>
             </div>
           </div>
 
           <div class="stage stage--car">
-            <div class="otd-toggle" role="group" aria-label="Calculator preview mode" data-stop-card>
-              <button type="button" class="otd-tab is-active" data-otd-mode="otd">Out-the-Door</button>
-              <button type="button" class="otd-tab" data-otd-mode="sale">Sale Price</button>
+            <div class="otd-controls">
+              <div class="otd-toggle" role="group" aria-label="Calculator preview mode" data-stop-card>
+                <button type="button" class="otd-tab is-active" data-otd-mode="otd">Out-the-Door</button>
+                <button type="button" class="otd-tab" data-otd-mode="sale">Sale Price</button>
+              </div>
+              <div class="otd-pill-row" aria-hidden="true">
+                <span class="otd-chip" id="otd-sub-a">Vehicle $34,200</span>
+                <span class="otd-chip otd-chip--soft" id="otd-sub-b">Tax &amp; fees $2,642</span>
+              </div>
             </div>
             <div class="otd-readout">
               <span class="otd-label" id="otd-label">True Out-the-Door</span>
               <strong class="otd-total" id="otd-total">$36,842</strong>
             </div>
-            <div class="otd-breakdown" aria-hidden="true">
-              <div class="otd-pill-row">
-                <span class="otd-chip" id="otd-sub-a">Vehicle $34,200</span>
-                <span class="otd-chip otd-chip--soft" id="otd-sub-b">Tax &amp; fees $2,642</span>
-              </div>
-            </div>
           </div>
-          <span class="tile__plus" aria-hidden="true">+</span>
+
+          <div class="tile__chips" aria-hidden="true">
+            <span>Web + Swift iOS</span>
+            <span>Gemini Telegram receipt bot</span>
+          </div>
         </article>
 
         <!-- 2. Animated Protocol Fan-Out: family-mcp -->
         <article class="tile tile--protocol" data-detail="family-mcp" data-motion-card tabindex="0" role="button" aria-label="Open family-mcp project details">
-          <div class="tile__head">
-            <div>
+          <div class="tile__top">
+            <div class="tile__head">
               <h3 class="tile__title">family-mcp</h3>
               <p class="tile__desc">One Markdown skill across three AI protocols</p>
+            </div>
+            <div class="tile__right">
+              <span class="tile__tag">Open source</span>
+              <span class="tile__plus" aria-hidden="true">+</span>
             </div>
           </div>
 
           <div class="stage stage--protocol" aria-hidden="true">
-            <svg class="proto-svg" viewBox="0 0 320 124" fill="none">
-              <path class="proto-track" d="M88 52 C132 52, 148 20, 204 20"/>
-              <path class="proto-track" d="M88 52 L204 52"/>
-              <path class="proto-track" d="M88 52 C132 52, 148 84, 204 84"/>
-              <path class="proto-pulse proto-pulse--1" d="M88 52 C132 52, 148 20, 204 20"/>
-              <path class="proto-pulse proto-pulse--2" d="M88 52 L204 52"/>
-              <path class="proto-pulse proto-pulse--3" d="M88 52 C132 52, 148 84, 204 84"/>
+            <svg class="proto-svg" viewBox="0 0 420 112" fill="none">
+              <path class="proto-track" d="M108 56 C178 56, 204 20, 286 20"/>
+              <path class="proto-track" d="M108 56 L286 56"/>
+              <path class="proto-track" d="M108 56 C178 56, 204 92, 286 92"/>
+              <path class="proto-pulse proto-pulse--1" d="M108 56 C178 56, 204 20, 286 20"/>
+              <path class="proto-pulse proto-pulse--2" d="M108 56 L286 56"/>
+              <path class="proto-pulse proto-pulse--3" d="M108 56 C178 56, 204 92, 286 92"/>
 
-              <rect x="4" y="34" width="84" height="36" rx="10" fill="#1d1d1f"/>
-              <text x="46" y="56" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="600">skills/*.md</text>
+              <rect x="8" y="38" width="100" height="36" rx="10" fill="#1d1d1f"/>
+              <text x="58" y="60" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">skills/*.md</text>
 
-              <rect x="204" y="6" width="104" height="28" rx="9" fill="#ffffff" stroke="rgba(29,29,31,0.12)"/>
-              <text x="256" y="24" text-anchor="middle" fill="#1d1d1f" font-size="11" font-weight="600">MCP (Claude)</text>
+              <rect x="286" y="6" width="124" height="28" rx="9" fill="#f5f5f7" stroke="rgba(29,29,31,0.12)"/>
+              <text x="348" y="24" text-anchor="middle" fill="#1d1d1f" font-size="11.5" font-weight="600">MCP (Claude)</text>
 
-              <rect x="204" y="38" width="104" height="28" rx="9" fill="#ffffff" stroke="rgba(29,29,31,0.12)"/>
-              <text x="256" y="56" text-anchor="middle" fill="#1d1d1f" font-size="11" font-weight="600">ACP (Editors)</text>
+              <rect x="286" y="42" width="124" height="28" rx="9" fill="#f5f5f7" stroke="rgba(29,29,31,0.12)"/>
+              <text x="348" y="60" text-anchor="middle" fill="#1d1d1f" font-size="11.5" font-weight="600">ACP (Editors)</text>
 
-              <rect x="204" y="70" width="104" height="28" rx="9" fill="#ffffff" stroke="rgba(29,29,31,0.12)"/>
-              <text x="256" y="88" text-anchor="middle" fill="#1d1d1f" font-size="11" font-weight="600">A2A (Agents)</text>
+              <rect x="286" y="78" width="124" height="28" rx="9" fill="#f5f5f7" stroke="rgba(29,29,31,0.12)"/>
+              <text x="348" y="96" text-anchor="middle" fill="#1d1d1f" font-size="11.5" font-weight="600">A2A (Agents)</text>
             </svg>
           </div>
-          <span class="tile__plus" aria-hidden="true">+</span>
+
+          <div class="tile__chips" aria-hidden="true">
+            <span>MCP, ACP v1 &amp; A2A v1.0</span>
+            <span>Shared family calendar skill</span>
+          </div>
         </article>
 
         <!-- 3. Scroll-Scrubbed Score Climb: School Grade Agent -->
         <article class="tile tile--grade" data-detail="school-grade-agent" data-motion-card tabindex="0" role="button" aria-label="Open School Grade Agent details">
-          <div class="tile__head">
-            <div>
+          <div class="tile__top">
+            <div class="tile__head">
               <h3 class="tile__title">School Grade Agent</h3>
               <p class="tile__desc">Automated weekly family grade digests</p>
+            </div>
+            <div class="tile__right">
+              <span class="tile__tag">Claude Skill</span>
+              <span class="tile__plus" aria-hidden="true">+</span>
             </div>
           </div>
 
@@ -613,54 +634,74 @@
               <strong class="grade-new" data-scrub-num="71.6,87.5,,1,">87.5</strong>
               <span class="grade-sub">9th-grade CS</span>
             </div>
-            <svg class="grade-svg" viewBox="0 0 280 34" fill="none">
-              <path class="grade-line" data-scrub-stroke d="M6 28 C64 26, 112 22, 162 15 C204 10, 238 8, 272 5"/>
-              <circle cx="272" cy="5" r="4" fill="#146c3a"/>
+            <svg class="grade-svg" viewBox="0 0 640 46" fill="none">
+              <path class="grade-line" data-scrub-stroke d="M8 38 C148 36, 260 28, 384 18 C478 11, 558 7, 630 5"/>
+              <circle cx="630" cy="5" r="4.5" fill="#146c3a"/>
             </svg>
-            <div class="grade-steps">
-              <span>Portal read</span>
-              <span>Sheet logged</span>
-              <span>Digest sent</span>
-            </div>
           </div>
-          <span class="tile__plus" aria-hidden="true">+</span>
+
+          <div class="tile__chips" aria-hidden="true">
+            <span>Portal read → Sheet logged → Digest sent</span>
+            <span>Progress over perfection</span>
+          </div>
         </article>
 
         <!-- 4. Scroll-Scrubbed Curve: 15-Year Health Data -->
         <article class="tile tile--health" data-detail="bodyweight-viz" data-motion-card tabindex="0" role="button" aria-label="Open 15-Year Health Data details">
-          <div class="tile__head">
-            <div>
+          <div class="tile__top">
+            <div class="tile__head">
               <h3 class="tile__title">15-Year Health Data</h3>
               <p class="tile__desc">Down 33 lb in 2025 on Tableau Public</p>
             </div>
+            <div class="tile__right">
+              <span class="tile__tag tile__tag--green">−33 lb</span>
+              <span class="tile__plus" aria-hidden="true">+</span>
+            </div>
           </div>
 
-          <div class="health-chart" aria-hidden="true">
-            <svg class="health-svg" viewBox="0 0 310 96">
-              <line x1="8" y1="18" x2="302" y2="18" stroke="#1d1d1f" stroke-opacity="0.06" stroke-dasharray="4 4"/>
-              <line x1="8" y1="52" x2="302" y2="52" stroke="#1d1d1f" stroke-opacity="0.06" stroke-dasharray="4 4"/>
-              <line x1="8" y1="84" x2="302" y2="84" stroke="#1d1d1f" stroke-opacity="0.08"/>
-              <path class="health-line-past" data-scrub-stroke d="M12 40 C32 22, 46 54, 68 30 C90 12, 108 50, 130 26 C154 10, 174 44, 198 22 C216 10, 230 22, 244 14"/>
-              <path class="health-line-drop" data-scrub-stroke d="M244 14 C260 32, 276 64, 294 84"/>
-              <circle class="health-dot" cx="294" cy="84" r="5"/>
+          <div class="stage stage--health" aria-hidden="true">
+            <svg class="health-svg" viewBox="0 0 640 92">
+              <line x1="8" y1="18" x2="632" y2="18" stroke="#1d1d1f" stroke-opacity="0.06" stroke-dasharray="4 4"/>
+              <line x1="8" y1="50" x2="632" y2="50" stroke="#1d1d1f" stroke-opacity="0.06" stroke-dasharray="4 4"/>
+              <line x1="8" y1="80" x2="632" y2="80" stroke="#1d1d1f" stroke-opacity="0.08"/>
+              <path class="health-line-past" data-scrub-stroke d="M12 38 C62 20, 98 52, 142 28 C190 12, 230 48, 276 26 C326 10, 372 44, 422 22 C460 10, 488 22, 514 14"/>
+              <path class="health-line-drop" data-scrub-stroke d="M514 14 C550 32, 586 62, 624 80"/>
+              <circle class="health-dot" cx="624" cy="80" r="5"/>
             </svg>
             <div class="health-years"><span>2010</span><span>2015</span><span>2020</span><span>2025</span></div>
           </div>
-          <span class="tile__plus" aria-hidden="true">+</span>
+
+          <div class="tile__chips" aria-hidden="true">
+            <span>Tableau Public</span>
+            <span>Data over emotion</span>
+          </div>
         </article>
 
-        <!-- 5. Compact Full-Width Dad & Kids AI Strip with Scroll Depth -->
-        <article class="tile tile--full tile--dad" data-detail="dad-life" data-motion-card tabindex="0" role="button" aria-label="Open Kids AI and Off the Clock details">
-          <div class="dad-copy">
-            <h3 class="tile__title">Kids AI &amp; Off the Clock</h3>
-            <p class="tile__desc">Drama Coach &amp; 5 Words Gemini apps, youth coaching, $152.80 lemonade KPIs, and backyard Tree Haus.</p>
+        <!-- 5. Uniform Dad & Kids AI Card with Scroll Depth -->
+        <article class="tile tile--dad" data-detail="dad-life" data-motion-card tabindex="0" role="button" aria-label="Open Kids AI and Off the Clock details">
+          <div class="tile__top">
+            <div class="tile__head">
+              <h3 class="tile__title">Kids AI &amp; Off the Clock</h3>
+              <p class="tile__desc">Gemini apps for the kids, youth coaching, lemonade KPIs, and Tree Haus</p>
+            </div>
+            <div class="tile__right">
+              <span class="tile__tag">Dad life</span>
+              <span class="tile__plus" aria-hidden="true">+</span>
+            </div>
           </div>
-          <div class="dad-photos" aria-hidden="true">
-            <img data-parallax-y="10" src="images/friendly-drama-coach-720.jpg" width="720" height="405" loading="lazy" alt="">
-            <img data-parallax-y="-10" src="images/friendly-lemonade-600.jpg" width="600" height="450" loading="lazy" alt="">
-            <img data-parallax-y="10" src="images/tree-haus-600.jpg" width="600" height="450" loading="lazy" alt="">
+
+          <div class="stage stage--dad" aria-hidden="true">
+            <div class="dad-photos">
+              <img data-parallax-y="8" src="images/friendly-drama-coach-720.jpg" width="720" height="405" loading="lazy" alt="">
+              <img data-parallax-y="-8" src="images/friendly-lemonade-600.jpg" width="600" height="450" loading="lazy" alt="">
+              <img data-parallax-y="8" src="images/tree-haus-600.jpg" width="600" height="450" loading="lazy" alt="">
+            </div>
           </div>
-          <span class="tile__plus" aria-hidden="true">+</span>
+
+          <div class="tile__chips" aria-hidden="true">
+            <span>Gemini AI Studio apps</span>
+            <span>Youth coach &amp; DIY Tree Haus</span>
+          </div>
         </article>
       </div>
 
