@@ -284,44 +284,58 @@ const init = () => {
     }
   }
 
-  // 2. Delta Two-Hop Flight Motion (Dot 1 -> Land at High Throughput Hub -> Take off -> Land at Dot 3)
-  // Animated inside the exact SVG viewBox (360x66) so the plane tracks every pixel of the arc at any width.
+  // 2. Delta Hub -> Spoke -> Spoke Motion (Pilots, Flight Attendants & Plane move together dot to dot)
   const deltaFlight = document.querySelector('.delta-flight');
-  const deltaPlane = deltaFlight?.querySelector('.delta-plane');
-  if (deltaFlight && deltaPlane) {
-    const placePlane = (t) => {
-      // Hop 1: (16,44) -> ctrl (98,4) -> (180,44); Hop 2: (180,44) -> ctrl (262,4) -> (344,44)
-      let x, y, dx, dy;
-      if (t <= 0.44) {
-        const u = t / 0.44;
-        const m = 1 - u;
-        x = m * m * 16 + 2 * m * u * 98 + u * u * 180;
-        y = m * m * 44 + 2 * m * u * 4 + u * u * 44;
-        dx = 2 * m * (98 - 16) + 2 * u * (180 - 98);
-        dy = 2 * m * (4 - 44) + 2 * u * (44 - 4);
-      } else if (t <= 0.56) {
-        // Brief High Throughput turnaround right above the center hub
-        x = 180; y = 38; dx = 1; dy = 0;
-      } else {
-        const u = Math.min(1, (t - 0.56) / 0.44);
-        const m = 1 - u;
-        x = m * m * 180 + 2 * m * u * 262 + u * u * 344;
-        y = m * m * 44 + 2 * m * u * 4 + u * u * 44;
-        dx = 2 * m * (262 - 180) + 2 * u * (344 - 262);
-        dy = 2 * m * (4 - 44) + 2 * u * (44 - 4);
+  const deltaUnit = deltaFlight?.querySelector('.delta-unit');
+  if (deltaFlight && deltaUnit) {
+    const rings = [...deltaFlight.querySelectorAll('.delta-ring')];
+    const pulseRing = (idx, p) => {
+      const r = rings[idx];
+      if (!r) return;
+      if (p <= 0 || p >= 1) {
+        r.setAttribute('opacity', '0');
+        return;
       }
-      const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
-      const alpha = t < 0.05 ? t / 0.05 : t > 0.94 ? (1 - t) / 0.06 : 1;
-      deltaPlane.setAttribute('opacity', alpha.toFixed(2));
-      deltaPlane.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - 4).toFixed(1)}) rotate(${deg.toFixed(1)})`);
+      r.setAttribute('r', (4.5 + p * 10).toFixed(1));
+      r.setAttribute('opacity', ((1 - p) * 0.72).toFixed(2));
+    };
+
+    const placeUnit = (t) => {
+      // Hub (36,44) -> ctrl (113,6) -> Spoke 1 (190,44) -> ctrl (267,6) -> Spoke 2 (344,44)
+      let x, y;
+      let r0 = 0, r1 = 0, r2 = 0;
+      if (t < 0.08) {
+        // Depart Hub
+        x = 36; y = 44; r0 = t / 0.08;
+      } else if (t <= 0.46) {
+        const u = (t - 0.08) / 0.38;
+        const m = 1 - u;
+        x = m * m * 36 + 2 * m * u * 113 + u * u * 190;
+        y = m * m * 44 + 2 * m * u * 6 + u * u * 44;
+      } else if (t <= 0.56) {
+        // Turnaround at Spoke 1
+        x = 190; y = 44; r1 = (t - 0.46) / 0.1;
+      } else if (t <= 0.92) {
+        const u = (t - 0.56) / 0.36;
+        const m = 1 - u;
+        x = m * m * 190 + 2 * m * u * 267 + u * u * 344;
+        y = m * m * 44 + 2 * m * u * 6 + u * u * 44;
+      } else {
+        // Touchdown at Spoke 2
+        x = 344; y = 44; r2 = (t - 0.92) / 0.08;
+      }
+      deltaUnit.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - 14).toFixed(1)})`);
+      pulseRing(0, r0);
+      pulseRing(1, r1);
+      pulseRing(2, r2);
     };
 
     if (reduced) {
-      placePlane(0.26);
+      placeUnit(0.28);
     } else {
       let flightVisible = true;
-      let startTs = performance.now();
-      const DURATION = 4600;
+      const startTs = performance.now();
+      const DURATION = 4800;
       const ioFlight = new IntersectionObserver((entries) => {
         flightVisible = entries[0]?.isIntersecting ?? true;
       }, { threshold: 0.05 });
@@ -329,12 +343,11 @@ const init = () => {
 
       const stepFlight = (now) => {
         if (flightVisible && !document.hidden) {
-          const progress = ((now - startTs) % DURATION) / DURATION;
-          placePlane(progress);
+          placeUnit(((now - startTs) % DURATION) / DURATION);
         }
         requestAnimationFrame(stepFlight);
       };
-      placePlane(0.24);
+      placeUnit(0.26);
       requestAnimationFrame(stepFlight);
     }
   }

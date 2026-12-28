@@ -388,46 +388,24 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .pipe-track { stroke: rgba(20, 108, 58, 0.16); stroke-width: 2; stroke-linecap: round; }
 .pipe-line { stroke: var(--green); stroke-width: 2.6; stroke-linecap: round; }
 
-/* Delta High Throughput Initiative: Two-Hop Take-Off -> Landing -> Take-Off -> Landing */
+/* Delta High Throughput Initiative: Locked Crew + Plane Moving Hub -> Spoke -> Spoke */
 .delta-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .delta-big { font-size: 26px; font-weight: 600; letter-spacing: -0.035em; color: var(--green); font-variant-numeric: tabular-nums; line-height: 1; }
 .delta-head span { font-size: 12.5px; color: var(--ink-soft); font-weight: 500; }
 
-.delta-flight { position: relative; width: 100%; height: 68px; }
-.delta-svg { display: block; width: 100%; height: 64px; overflow: visible; }
+.delta-flight { position: relative; width: 100%; height: 66px; }
+.delta-svg { display: block; width: 100%; height: 66px; overflow: visible; }
 .delta-track { stroke: rgba(29, 29, 31, 0.13); stroke-width: 2; stroke-dasharray: 4 5; }
-.delta-arc { stroke: var(--green); stroke-width: 2.8; stroke-linecap: round; }
+.delta-arc { stroke: var(--green); stroke-width: 2.6; stroke-linecap: round; }
+.delta-unit { pointer-events: none; will-change: transform, opacity; filter: drop-shadow(0 3px 6px rgba(29, 29, 31, 0.12)); }
 
-.delta-hub {
-  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
-  padding: 2px 9px; border-radius: 999px;
-  background: var(--green-soft); color: var(--green);
-  box-shadow: 0 0 0 2px var(--surface);
-  font-size: 10px; font-weight: 600; white-space: nowrap; letter-spacing: -0.01em;
-  animation: hubPulse 4.6s ease-in-out infinite;
+.delta-legend {
+  margin: 0; text-align: center; font-size: 11.5px; font-weight: 500;
+  color: var(--ink-soft); letter-spacing: -0.01em; line-height: 1.25;
 }
-@keyframes hubPulse {
-  0%, 38%, 62%, 100% { transform: translateX(-50%) scale(1); }
-  48% { transform: translateX(-50%) scale(1.07); }
-}
-
-.delta-plane {
-  pointer-events: none; will-change: transform, opacity;
-}
-
-.delta-crew {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  flex-wrap: nowrap; padding-top: 2px;
-}
-.delta-crew span {
-  display: inline-flex; align-items: center; gap: 3px;
-  padding: 3px 8px; border-radius: 999px; background: var(--bg);
-  box-shadow: inset 0 0 0 1px var(--line);
-  font-size: 11px; font-weight: 500; color: var(--ink); white-space: nowrap;
-}
-@media (max-width: 420px) {
-  .delta-crew { gap: 4px; }
-  .delta-crew span { font-size: 10px; padding: 3px 6px; }
+.imp-subline {
+  margin: 0; font-size: 12.5px; font-weight: 500; color: var(--muted);
+  letter-spacing: -0.01em; line-height: 1.35; padding: 3px 2px;
 }
 
 /* CVE 6x Rising Vertical Money Columns */
