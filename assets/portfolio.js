@@ -236,8 +236,8 @@ const init = () => {
         });
       });
 
-      // G. Uniform top-down scroll cadence across Track Record, Message composer & Built cards
-      document.querySelectorAll('.imp-card, .msg-card, [data-motion-card]').forEach((card) => {
+      // G. Uniform top-down scroll cadence across Track Record & Built cards
+      document.querySelectorAll('.imp-card, [data-motion-card]').forEach((card) => {
         gsap.fromTo(
           card,
           { y: 26, scale: 0.985 },
@@ -628,51 +628,6 @@ const init = () => {
   });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeSheet();
-  });
-
-  // 8. Copy email with blur-masked crossfade + Mid-Page Message Composer
-  const wireCopyBtn = (btn, labelEl, defaultText) => {
-    if (!btn || !labelEl) return;
-    const swap = (text) => {
-      labelEl.classList.add('is-swapping');
-      setTimeout(() => {
-        labelEl.textContent = text;
-        labelEl.classList.remove('is-swapping');
-      }, 100);
-    };
-    btn.addEventListener('click', async () => {
-      const email = btn.dataset.email;
-      try {
-        await navigator.clipboard.writeText(email);
-        swap(`Copied: ${email}`);
-        setTimeout(() => swap(defaultText), 2600);
-      } catch {
-        window.location.href = `mailto:${email}`;
-      }
-    });
-  };
-  wireCopyBtn(document.getElementById('copy-email'), document.getElementById('copy-email-label'), 'Email');
-  wireCopyBtn(document.getElementById('msg-copy'), document.getElementById('msg-copy-label'), 'Copy email');
-
-  // Mid-Page Message Topic Picker + Pre-Filled Email Composer
-  let selectedTopic = 'Leadership role';
-  const topicBtns = [...document.querySelectorAll('[data-topic]')];
-  topicBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      selectedTopic = btn.dataset.topic;
-      topicBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-    });
-  });
-  const msgForm = document.getElementById('msg-form');
-  const msgInput = document.getElementById('msg-note');
-  msgForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const note = (msgInput?.value || '').trim();
-    const subject = encodeURIComponent(`${selectedTopic} — via khanmlee.com`);
-    const bodyText = note
-      ? `Hi Khan,\n\n${note}\n\nBest,`
-      : `Hi Khan,\n\nReaching out regarding ${selectedTopic.toLowerCase()} after seeing your portfolio at khanmlee.com.\n\nBest,`;
-    window.location.href = `mailto:kltxmail@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
   });
 };
 

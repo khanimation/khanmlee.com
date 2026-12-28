@@ -70,11 +70,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--line);
 }
-.nav__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.nav__in { height: 100%; display: flex; align-items: center; justify-content: center; }
 .nav__brand { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); padding: 10px 0; }
-.nav__links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--ink-soft); }
-.nav__links a { padding: 10px 2px; transition: color 160ms var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .nav__links a:hover { color: var(--ink); } }
 .scroll-progress {
   position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
   background: var(--ink); transform-origin: 0 50%; transform: scaleX(0);
@@ -101,25 +98,61 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .btn__label.is-swapping { opacity: 0.45; filter: blur(2px); }
 
-/* ----------------------------------------------------------- Direct Hero + Spatial Top Portrait */
-.hero { padding: 34px 0 30px; border-bottom: 1px solid var(--line); }
-.hero__grid {
-  display: grid; grid-template-columns: minmax(0, 1fr) 216px;
-  align-items: center; gap: 28px;
+/* ----------------------------------------------------------- Centered Apple Hero + iOS App Icons */
+.hero { padding: 30px 0 32px; border-bottom: 1px solid var(--line); }
+.hero__stack {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+}
+.hero__copy {
+  width: 100%; display: flex; flex-direction: column; align-items: center;
 }
 .hero__role { margin: 0; font-size: 14.5px; font-weight: 500; letter-spacing: -0.015em; color: var(--muted); }
 .hero__title {
-  margin: 6px 0 0; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.06;
+  margin: 6px 0 0; font-size: clamp(32px, 4.4vw, 50px); line-height: 1.06;
   font-weight: 600; letter-spacing: -0.036em; color: var(--ink);
   text-wrap: balance; overflow-wrap: break-word; min-width: 0;
 }
 .hero__sub {
-  margin: 10px 0 0; font-size: 17.5px; line-height: 1.4; letter-spacing: -0.018em;
+  margin: 8px 0 0; font-size: 17.5px; line-height: 1.4; letter-spacing: -0.018em;
   color: var(--ink-soft); max-width: 42ch; text-wrap: pretty;
 }
-.hero__actions { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* Authentic iOS Squircle App Icon Dock */
+.ios-dock {
+  margin-top: 20px; display: inline-flex; align-items: flex-start; justify-content: center;
+  gap: 24px;
+}
+.ios-app {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  min-width: 60px; color: var(--ink-soft);
+  transition: transform 180ms var(--ease-out), color 160ms var(--ease-out);
+}
+.ios-icon {
+  display: block; width: 54px; height: 54px; border-radius: 13.5px; overflow: hidden;
+  box-shadow:
+    0 10px 22px -10px rgba(29, 29, 31, 0.34),
+    0 2px 6px -2px rgba(29, 29, 31, 0.14),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.25);
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+.ios-icon svg { display: block; width: 100%; height: 100%; }
+.ios-label {
+  font-size: 11.5px; font-weight: 500; letter-spacing: -0.01em; color: var(--muted);
+  transition: color 160ms var(--ease-out);
+}
+.ios-app:active .ios-icon { transform: scale(0.92); }
+@media (hover: hover) and (pointer: fine) {
+  .ios-app:hover .ios-icon {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+      0 16px 28px -10px rgba(29, 29, 31, 0.38),
+      0 4px 10px -2px rgba(29, 29, 31, 0.16);
+  }
+  .ios-app:hover .ios-label { color: var(--ink); }
+}
+
 .hero__focus {
-  margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px;
+  margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
 }
 .hero__focus span {
   padding: 4px 10px; border-radius: 999px; background: var(--surface);
@@ -127,12 +160,13 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 
 .hero__metrics {
-  margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line);
+  width: 100%; margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line);
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px;
+  text-align: center;
 }
-.metric { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; }
+.metric { display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-end; gap: 2px; }
 .metric dd {
-  margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.03em;
+  margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.12;
 }
 .metric dt { font-size: 12px; color: var(--muted); letter-spacing: -0.01em; }
@@ -146,11 +180,11 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .hero__copy [data-hero-in]:nth-child(3) { animation-delay: 60ms; }
 .hero__copy [data-hero-in]:nth-child(4) { animation-delay: 90ms; }
 .hero__copy [data-hero-in]:nth-child(5) { animation-delay: 120ms; }
-.avatar-wrap[data-hero-in] { animation-delay: 45ms; }
+.hero__copy [data-hero-in]:nth-child(6) { animation-delay: 145ms; }
 
-.avatar-wrap { display: grid; place-items: center; perspective: 900px; padding: 4px 0; }
+.avatar-wrap { display: grid; place-items: center; perspective: 900px; padding: 2px 0; }
 .avatar-stage {
-  position: relative; width: 216px; aspect-ratio: 1 / 1;
+  position: relative; width: 174px; aspect-ratio: 1 / 1;
   transform-style: preserve-3d; will-change: transform;
 }
 .avatar-ring {
@@ -185,19 +219,16 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   50% { transform: translate3d(0, -5px, 28px); }
 }
 
-@media (max-width: 720px) {
-  .hero { padding: 18px 0 22px; }
-  .hero__grid { grid-template-columns: 1fr; gap: 14px; text-align: center; }
-  .avatar-wrap { order: -1; justify-items: center; }
-  .avatar-stage { width: 162px; }
-  .hero__sub { margin-inline: auto; font-size: 16.5px; }
-  .hero__actions { justify-content: center; }
-  .hero__focus { justify-content: center; }
+@media (max-width: 640px) {
+  .hero { padding: 20px 0 24px; }
+  .avatar-stage { width: 156px; }
+  .hero__sub { font-size: 16.5px; }
+  .ios-dock { gap: 20px; }
   .hero__metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px; padding-top: 14px; text-align: left;
   }
-  .metric { padding: 12px 14px; border-radius: 14px; background: var(--surface); }
+  .metric { align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--surface); }
 }
 
 /* ----------------------------------------------------------- Sections */
@@ -434,52 +465,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   list-style: none; display: grid; gap: 8px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft);
 }
 .imp-bullets b { color: var(--ink); font-weight: 600; }
-
-/* ----------------------------------------------------------- Mid-Page Message Composer */
-.msg-band { padding: 36px 0 4px; background: var(--bg); }
-.msg-card {
-  width: 100%; padding: 24px 26px; border-radius: 22px;
-  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
-}
-.msg-head { display: grid; gap: 4px; }
-.msg-title { margin: 0; font-size: clamp(21px, 2.3vw, 26px); font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
-.msg-sub { margin: 0; font-size: 14.5px; color: var(--ink-soft); text-wrap: pretty; }
-.msg-topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.mtopic {
-  min-height: 36px; padding: 0 14px; border-radius: 999px;
-  background: var(--bg); color: var(--ink-soft);
-  box-shadow: inset 0 0 0 1px var(--line);
-  font-size: 13.5px; font-weight: 500;
-  transition: transform 150ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out);
-}
-.mtopic:active { transform: scale(0.97); }
-.mtopic.is-active { background: var(--ink); color: var(--bg); box-shadow: none; }
-@media (hover: hover) and (pointer: fine) {
-  .mtopic:not(.is-active):hover { background: var(--surface-hover); color: var(--ink); }
-}
-.msg-form {
-  width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
-}
-.msg-input {
-  flex: 1 1 260px; min-height: 44px; padding: 0 16px; border-radius: 980px;
-  border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
-  font: inherit; font-size: 15px; outline: none;
-  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
-}
-.msg-input::placeholder { color: var(--muted); }
-.msg-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.1); }
-.msg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.msg-actions .btn--secondary { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line-strong); }
-@media (hover: hover) and (pointer: fine) {
-  .msg-actions .btn--secondary:hover { background: var(--surface-hover); }
-}
-@media (max-width: 520px) {
-  .msg-card { padding: 18px 16px; }
-  .msg-input { width: 100%; flex-basis: 100%; font-size: 16px; }
-  .msg-actions { width: 100%; }
-  .msg-actions .btn { flex: 1 1 0; }
-}
 
 /* ----------------------------------------------------------- Uniform Top-Down Living Motion Builds */
 .bento {
