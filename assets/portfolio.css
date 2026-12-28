@@ -347,12 +347,13 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .money-new { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); line-height: 1.05; }
 .money-new.is-green { color: var(--green); }
 .viz-panel--dark .money-new { color: var(--green-glow); }
-.money-note { font-size: 12px; color: var(--muted); font-weight: 500; }
+.money-note { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: auto; }
+.money-sub-dark { font-size: 11.5px; color: var(--ink-dark-muted); font-weight: 500; margin-left: auto; }
 
-/* Rocket Cost Cliff SVG */
-.cliff-svg { width: 100%; height: 38px; overflow: visible; }
-.cliff-area { fill: rgba(94, 227, 154, 0.12); }
-.cliff-line { stroke: var(--green-glow); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* Rocket FedEx AI Address Gate SVG */
+.fx-svg { width: 100%; height: 46px; overflow: visible; }
+.fx-gate { transform-origin: 140px 24px; }
+.fx-parcel { will-change: transform, opacity; }
 
 /* Rocket Snowflake Dual-Curve: Usage UP vs Cost DOWN */
 .viz-head-icon { display: inline-flex; align-items: center; gap: 6px; color: var(--bg); font-weight: 600; }
@@ -379,19 +380,13 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 @keyframes curveFlow { to { stroke-dashoffset: 0; } }
 
-/* Redfin 12d -> 2d Calendar Dot Compression */
-.day-dots {
-  display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 2px;
-}
-.ddot {
-  height: 10px; border-radius: 999px; will-change: transform, opacity;
-}
-.ddot--keep { background: var(--green-bright); }
-.ddot--fade { background: rgba(29, 29, 31, 0.16); }
+/* Redfin 12d -> 2d Live 6x Speed Race */
+.race-svg { width: 100%; height: 46px; overflow: visible; }
 
-/* Redfin Rising Revenue Curve */
-.rise-svg { width: 100%; height: 38px; overflow: visible; }
-.rise-line { stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; }
+/* Redfin $4M Automated Incentive Pipeline (+40% YoY) */
+.pipe-svg { width: 100%; height: 46px; overflow: visible; }
+.pipe-track { stroke: rgba(20, 108, 58, 0.16); stroke-width: 2; stroke-linecap: round; }
+.pipe-line { stroke: var(--green); stroke-width: 2.6; stroke-linecap: round; }
 
 /* Delta High Throughput Initiative: Two-Hop Take-Off -> Landing -> Take-Off -> Landing */
 .delta-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }

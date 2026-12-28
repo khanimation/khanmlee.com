@@ -178,28 +178,6 @@ const init = () => {
         });
       });
 
-      // C. Redfin 12-day -> 2-day calendar dot fade-out as you scroll
-      document.querySelectorAll('[data-scrub-dots]').forEach((grid) => {
-        const fades = grid.querySelectorAll('.ddot--fade');
-        const card = grid.closest('.imp-card') || grid;
-        gsap.fromTo(
-          fades,
-          { opacity: 0.9, scale: 1 },
-          {
-            opacity: 0.2,
-            scale: 0.72,
-            stagger: 0.04,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 96%',
-              end: 'top 62%',
-              scrub: 0.4,
-            },
-          }
-        );
-      });
-
       // D. CVE Rising 6x Vertical Money Column ($2.4M rises tall above 3 small prior years!)
       document.querySelectorAll('[data-scrub-col]').forEach((col) => {
         const card = col.closest('.imp-card') || col;
@@ -358,6 +336,146 @@ const init = () => {
       };
       placePlane(0.24);
       requestAnimationFrame(stepFlight);
+    }
+  }
+
+  // 2B. Living One-Motion Track Record Loops (FedEx AI Gate, Redfin 6x Race, Redfin $4M Pipeline)
+  // Viewport-gated 60fps SVG choreography — pauses automatically when scrolled off-screen.
+  const fedexEl = document.querySelector('[data-fedex-anim]');
+  if (fedexEl) {
+    const parcels = [...fedexEl.querySelectorAll('.fx-parcel')];
+    const gate = fedexEl.querySelector('.fx-gate');
+    const ring = fedexEl.querySelector('.fx-gate-ring');
+    const renderFedex = (t) => {
+      let gateFlash = 0;
+      parcels.forEach((p) => {
+        const phase = parseFloat(p.dataset.phase) || 0;
+        const u = (t + phase) % 1;
+        const x = 18 + u * 242;
+        const fixed = x >= 140;
+        const alpha = u < 0.08 ? u / 0.08 : u > 0.9 ? (1 - u) / 0.1 : 1;
+        p.setAttribute('transform', `translate(${x.toFixed(1)} 24)`);
+        p.setAttribute('opacity', alpha.toFixed(2));
+        const box = p.querySelector('.fx-box');
+        const mark = p.querySelector('.fx-mark');
+        if (box) box.setAttribute('fill', fixed ? '#5ee39a' : '#f87171');
+        if (mark) {
+          mark.textContent = fixed ? '✓' : '!';
+          mark.setAttribute('fill', fixed ? '#0c2b1a' : '#2b0b0b');
+        }
+        const dist = Math.abs(x - 140);
+        if (dist < 18) gateFlash = Math.max(gateFlash, 1 - dist / 18);
+      });
+      if (gate) gate.setAttribute('transform', `translate(140 24) scale(${(1 + gateFlash * 0.09).toFixed(3)}) translate(-140 -24)`);
+      if (ring) {
+        ring.setAttribute('r', (12 + gateFlash * 10).toFixed(1));
+        ring.setAttribute('opacity', (gateFlash * 0.65).toFixed(2));
+      }
+    };
+    if (reduced) {
+      renderFedex(0.18);
+    } else {
+      let vis = true;
+      const t0 = performance.now();
+      new IntersectionObserver((e) => { vis = e[0]?.isIntersecting ?? true; }, { threshold: 0.05 }).observe(fedexEl);
+      const tick = (now) => {
+        if (vis && !document.hidden) renderFedex(((now - t0) % 3600) / 3600);
+        requestAnimationFrame(tick);
+      };
+      renderFedex(0.18);
+      requestAnimationFrame(tick);
+    }
+  }
+
+  const raceEl = document.querySelector('[data-race-anim]');
+  if (raceEl) {
+    const slowFill = raceEl.querySelector('.race-slow-fill');
+    const slowDot = raceEl.querySelector('.race-slow-dot');
+    const fastFill = raceEl.querySelector('.race-fast-fill');
+    const fastDot = raceEl.querySelector('.race-fast-dot');
+    const fastRing = raceEl.querySelector('.race-fast-ring');
+    const doneBadge = raceEl.querySelector('.race-done');
+    const renderRace = (t) => {
+      // 0..0.84 active race, 0.84..1.0 brief pause before reset
+      const p = Math.min(1, t / 0.84);
+      const slowW = p * 236;
+      if (slowFill) slowFill.setAttribute('width', slowW.toFixed(1));
+      if (slowDot) slowDot.setAttribute('cx', (30 + slowW).toFixed(1));
+
+      // 2d finishes in 1/6th of the race (p = 0..0.167)!
+      const fastP = Math.min(1, p * 6);
+      const fastW = fastP * 40;
+      if (fastFill) fastFill.setAttribute('width', fastW.toFixed(1));
+      if (fastDot) fastDot.setAttribute('cx', (30 + fastW).toFixed(1));
+
+      const afterFinish = Math.max(0, p - 0.167);
+      const pop = Math.min(1, afterFinish / 0.08);
+      if (doneBadge) {
+        const sc = 0.84 + pop * 0.16;
+        doneBadge.setAttribute('opacity', pop.toFixed(2));
+        doneBadge.setAttribute('transform', `translate(82 26) scale(${sc.toFixed(3)})`);
+      }
+      if (fastRing) {
+        const ripple = afterFinish > 0 && afterFinish < 0.28 ? afterFinish / 0.28 : 0;
+        fastRing.setAttribute('r', (4 + ripple * 11).toFixed(1));
+        fastRing.setAttribute('opacity', ripple > 0 ? ((1 - ripple) * 0.75).toFixed(2) : '0');
+      }
+    };
+    if (reduced) {
+      renderRace(0.45);
+    } else {
+      let vis = true;
+      const t0 = performance.now();
+      new IntersectionObserver((e) => { vis = e[0]?.isIntersecting ?? true; }, { threshold: 0.05 }).observe(raceEl);
+      const tick = (now) => {
+        if (vis && !document.hidden) renderRace(((now - t0) % 4200) / 4200);
+        requestAnimationFrame(tick);
+      };
+      renderRace(0.42);
+      requestAnimationFrame(tick);
+    }
+  }
+
+  const pipeEl = document.querySelector('[data-pipe-anim]');
+  if (pipeEl) {
+    const coins = [...pipeEl.querySelectorAll('.pipe-coin')];
+    const peakRing = pipeEl.querySelector('.pipe-peak-ring');
+    // Cubic Bezier matching M12 39 C78 36, 152 27, 258 9
+    const bez = (u) => {
+      const m = 1 - u;
+      return {
+        x: m * m * m * 12 + 3 * m * m * u * 78 + 3 * m * u * u * 152 + u * u * u * 258,
+        y: m * m * m * 39 + 3 * m * m * u * 36 + 3 * m * u * u * 27 + u * u * u * 9,
+      };
+    };
+    const renderPipe = (t) => {
+      let peakHit = 0;
+      coins.forEach((c, idx) => {
+        const u = (t + idx / coins.length) % 1;
+        const pt = bez(u);
+        const alpha = u < 0.08 ? u / 0.08 : u > 0.92 ? (1 - u) / 0.08 : 1;
+        c.setAttribute('cx', pt.x.toFixed(1));
+        c.setAttribute('cy', pt.y.toFixed(1));
+        c.setAttribute('opacity', alpha.toFixed(2));
+        if (u > 0.88) peakHit = Math.max(peakHit, (u - 0.88) / 0.12);
+      });
+      if (peakRing) {
+        peakRing.setAttribute('r', (4 + peakHit * 9).toFixed(1));
+        peakRing.setAttribute('opacity', ((1 - peakHit) * (peakHit > 0 ? 0.7 : 0)).toFixed(2));
+      }
+    };
+    if (reduced) {
+      renderPipe(0.22);
+    } else {
+      let vis = true;
+      const t0 = performance.now();
+      new IntersectionObserver((e) => { vis = e[0]?.isIntersecting ?? true; }, { threshold: 0.05 }).observe(pipeEl);
+      const tick = (now) => {
+        if (vis && !document.hidden) renderPipe(((now - t0) % 2800) / 2800);
+        requestAnimationFrame(tick);
+      };
+      renderPipe(0.22);
+      requestAnimationFrame(tick);
     }
   }
 
