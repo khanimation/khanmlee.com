@@ -59,7 +59,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-.wrap { width: min(100% - 40px, 760px); margin-inline: auto; }
+.wrap { width: min(100% - 40px, 660px); margin-inline: auto; }
 @media (max-width: 639px) { .wrap { width: calc(100% - 32px); } }
 
 /* ----------------------------------------------------------- Sticky Nav + Scroll Progress */
@@ -181,7 +181,10 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .hero__copy [data-hero-in]:nth-child(5) { animation-delay: 120ms; }
 .hero__copy [data-hero-in]:nth-child(6) { animation-delay: 145ms; }
 
-.avatar-wrap { display: grid; place-items: center; perspective: 900px; padding: 2px 0; }
+.avatar-wrap {
+  display: grid; place-items: center; perspective: 900px; padding: 2px 0;
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+}
 .avatar-stage {
   position: relative; width: 174px; aspect-ratio: 1 / 1;
   transform-style: preserve-3d; will-change: transform;
@@ -206,13 +209,40 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
     0 20px 44px -18px rgba(29, 29, 31, 0.24),
     0 0 0 1px rgba(29, 29, 31, 0.07);
 }
-.avatar-bust {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+.avatar-bust-wrap {
+  position: absolute; inset: 0; width: 100%; height: 100%;
   transform: translate3d(0, 0, 28px);
   filter: drop-shadow(0 12px 18px rgba(29, 29, 31, 0.17));
   animation: emojiFloat 5.4s ease-in-out infinite;
   will-change: transform; pointer-events: none;
 }
+.avatar-face {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  opacity: 0; transition: opacity 70ms linear;
+}
+.avatar-face--base { opacity: 1; }
+.avatar-eyes {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 1; transition: opacity 60ms linear; pointer-events: none;
+}
+.eye-iris { will-change: transform; }
+.eye-lid {
+  transform: translateY(-42px);
+  transition: transform 85ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.avatar-wrap.is-blinking .eye-lid { transform: translateY(0px); }
+
+/* Active Silly Face Swaps (instant zero-flicker Memoji snap) */
+.avatar-wrap[data-face="wink"] .avatar-face--base,
+.avatar-wrap[data-face="silly"] .avatar-face--base,
+.avatar-wrap[data-face="wow"] .avatar-face--base,
+.avatar-wrap[data-face="wink"] .avatar-eyes,
+.avatar-wrap[data-face="silly"] .avatar-eyes,
+.avatar-wrap[data-face="wow"] .avatar-eyes { opacity: 0; }
+.avatar-wrap[data-face="wink"] .avatar-face--wink { opacity: 1; }
+.avatar-wrap[data-face="silly"] .avatar-face--silly { opacity: 1; }
+.avatar-wrap[data-face="wow"] .avatar-face--wow { opacity: 1; }
+
 @keyframes emojiFloat {
   0%, 100% { transform: translate3d(0, 0, 28px); }
   50% { transform: translate3d(0, -5px, 28px); }
@@ -231,25 +261,25 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 
 /* ----------------------------------------------------------- Sections */
-.sec { padding: 40px 0 44px; }
+.sec { padding: 28px 0 32px; }
 .sec--gray { background: var(--surface); }
 .sec__head {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-  gap: 6px 16px; margin-bottom: 20px;
+  gap: 6px 16px; margin-bottom: 14px;
 }
 .sec__title {
-  margin: 0; font-size: clamp(23px, 2.5vw, 28px); line-height: 1.1;
+  margin: 0; font-size: clamp(22px, 2.4vw, 26px); line-height: 1.1;
   font-weight: 600; letter-spacing: -0.03em; color: var(--ink);
 }
-.sec__note { margin: 0; font-size: 14px; color: var(--muted); }
+.sec__note { margin: 0; font-size: 13.5px; color: var(--muted); }
 
-/* ----------------------------------------------------------- Uniform Top-Down Track Record Cards */
+/* ----------------------------------------------------------- Uniform Flat Track Record Cards */
 .impact-grid {
-  display: grid; grid-template-columns: 1fr; gap: 16px;
+  display: grid; grid-template-columns: 1fr; gap: 12px;
 }
 
 .imp-card {
-  border-radius: 22px; background: var(--bg);
+  border-radius: 18px; background: var(--bg);
   box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card);
   overflow: hidden;
   transition: box-shadow 200ms var(--ease-out);
@@ -260,11 +290,11 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .imp-card--flagship {
   background: var(--ink); color: var(--bg);
-  box-shadow: 0 20px 44px -22px rgba(29, 29, 31, 0.45);
+  box-shadow: 0 18px 38px -22px rgba(29, 29, 31, 0.45);
 }
 .imp-card__trigger {
-  width: 100%; padding: 22px 24px; text-align: left;
-  display: flex; flex-direction: column; gap: 16px;
+  width: 100%; padding: 15px 18px; text-align: left;
+  display: flex; flex-direction: column; gap: 10px;
 }
 .imp-card__top {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
@@ -300,26 +330,26 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   .imp-badge { font-size: 11px; padding: 3px 8px; }
 }
 
-/* Uniform Micro-Visual Panels Inside Track Record Cards */
+/* Compact Uniform Visual Panels Inside Track Record Cards */
 .viz-split {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
 }
 @media (max-width: 520px) {
-  .imp-card__trigger { padding: 18px 18px; }
+  .imp-card__trigger { padding: 14px 16px; }
   .viz-split { grid-template-columns: 1fr; }
 }
 
 .viz-panel {
-  padding: 14px 16px; border-radius: 14px; background: var(--surface);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-  height: 140px;
+  padding: 10px 13px; border-radius: 12px; background: var(--surface);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+  height: 112px;
 }
 .viz-panel--dark {
   background: var(--ink-dark-panel); box-shadow: inset 0 0 0 1px var(--ink-dark-line);
 }
-.viz-panel--wide { height: 140px; }
+.viz-panel--wide { height: 112px; }
 @media (max-width: 520px) {
-  .viz-panel, .viz-panel--wide { height: auto; min-height: 120px; }
+  .viz-panel, .viz-panel--wide { height: auto; min-height: 106px; }
 }
 
 .viz-panel__head {
@@ -350,19 +380,19 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .money-sub-dark { font-size: 11.5px; color: var(--ink-dark-muted); font-weight: 500; margin-left: auto; }
 
 /* Rocket FedEx AI Address Gate SVG */
-.fx-svg { width: 100%; height: 46px; overflow: visible; }
+.fx-svg { width: 100%; height: 38px; overflow: visible; }
 .fx-gate { transform-origin: 140px 24px; }
 .fx-parcel { will-change: transform, opacity; }
 
 /* Rocket Snowflake Dual-Curve: Usage UP vs Cost DOWN */
 .viz-head-icon { display: inline-flex; align-items: center; gap: 6px; color: var(--bg); font-weight: 600; }
 .sf-legend {
-  display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600;
+  display: flex; align-items: center; gap: 12px; font-size: 11.5px; font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .sf-up { color: var(--cyan-glow); }
 .sf-down { color: var(--green-glow); }
-.sf-svg { width: 100%; height: 54px; overflow: visible; }
+.sf-svg { width: 100%; height: 42px; overflow: visible; }
 .sf-usage-track { stroke: rgba(56, 189, 248, 0.2); stroke-width: 2; }
 .sf-usage-line { stroke: var(--cyan-glow); stroke-width: 2.5; stroke-linecap: round; }
 .sf-usage-pulse {
@@ -380,36 +410,36 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 @keyframes curveFlow { to { stroke-dashoffset: 0; } }
 
 /* Redfin 12d -> 2d Live 6x Speed Race */
-.race-svg { width: 100%; height: 46px; overflow: visible; }
+.race-svg { width: 100%; height: 38px; overflow: visible; }
 
 /* Redfin $4M Automated Incentive Pipeline (+40% YoY) */
-.pipe-svg { width: 100%; height: 46px; overflow: visible; }
+.pipe-svg { width: 100%; height: 38px; overflow: visible; }
 .pipe-track { stroke: rgba(20, 108, 58, 0.16); stroke-width: 2; stroke-linecap: round; }
 .pipe-line { stroke: var(--green); stroke-width: 2.6; stroke-linecap: round; }
 
 /* Delta High Throughput Initiative: Locked Crew + Plane Moving Hub -> Spoke -> Spoke */
 .delta-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.delta-big { font-size: 26px; font-weight: 600; letter-spacing: -0.035em; color: var(--green); font-variant-numeric: tabular-nums; line-height: 1; }
-.delta-head span { font-size: 12.5px; color: var(--ink-soft); font-weight: 500; }
+.delta-big { font-size: 22px; font-weight: 600; letter-spacing: -0.035em; color: var(--green); font-variant-numeric: tabular-nums; line-height: 1; }
+.delta-head span { font-size: 12px; color: var(--ink-soft); font-weight: 500; }
 
-.delta-flight { position: relative; width: 100%; height: 66px; }
-.delta-svg { display: block; width: 100%; height: 66px; overflow: visible; }
+.delta-flight { position: relative; width: 100%; height: 52px; }
+.delta-svg { display: block; width: 100%; height: 52px; overflow: visible; }
 .delta-track { stroke: rgba(29, 29, 31, 0.13); stroke-width: 2; stroke-dasharray: 4 5; }
 .delta-arc { stroke: var(--green); stroke-width: 2.6; stroke-linecap: round; }
 .delta-unit { pointer-events: none; will-change: transform, opacity; filter: drop-shadow(0 3px 6px rgba(29, 29, 31, 0.12)); }
 
 .delta-legend {
-  margin: 0; text-align: center; font-size: 11.5px; font-weight: 500;
-  color: var(--ink-soft); letter-spacing: -0.01em; line-height: 1.25;
+  margin: 0; text-align: center; font-size: 11px; font-weight: 500;
+  color: var(--ink-soft); letter-spacing: -0.01em; line-height: 1.2;
 }
 .imp-subline {
-  margin: 0; font-size: 12.5px; font-weight: 500; color: var(--muted);
-  letter-spacing: -0.01em; line-height: 1.35; padding: 3px 2px;
+  margin: 0; font-size: 12px; font-weight: 500; color: var(--muted);
+  letter-spacing: -0.01em; line-height: 1.3; padding: 1px 2px;
 }
 
 /* CVE 6x Rising Vertical Money Columns */
 .cols-stage {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; height: 56px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; height: 48px;
 }
 .cols-bars {
   display: flex; align-items: flex-end; gap: 5px; height: 100%; width: 78px;
@@ -438,14 +468,14 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 .imp-bullets b { color: var(--ink); font-weight: 600; }
 
-/* ----------------------------------------------------------- Uniform Top-Down Living Motion Builds */
+/* ----------------------------------------------------------- Compact Uniform Living Motion Builds */
 .bento {
-  display: grid; grid-template-columns: 1fr; gap: 16px;
+  display: grid; grid-template-columns: 1fr; gap: 12px;
 }
 
 .tile {
-  position: relative; display: flex; flex-direction: column; gap: 14px;
-  min-width: 0; padding: 22px 24px; border-radius: 22px; overflow: hidden;
+  position: relative; display: flex; flex-direction: column; gap: 10px;
+  min-width: 0; padding: 15px 18px; border-radius: 18px; overflow: hidden;
   background: var(--surface); text-align: left; cursor: pointer;
   box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card);
   transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
@@ -488,44 +518,45 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
-/* Uniform Inner Visual Stage Across Every Build Card */
+/* Compact Uniform Inner Visual Stage Across Every Build Card */
 .stage {
-  width: 100%; height: 148px; padding: 16px 20px; border-radius: 14px;
+  width: 100%; height: 114px; padding: 10px 16px; border-radius: 12px;
   background: var(--bg); box-shadow: inset 0 0 0 1px var(--line);
   display: flex; flex-direction: column; justify-content: center;
   overflow: hidden;
 }
 @media (max-width: 560px) {
-  .tile { padding: 18px 18px; }
-  .stage { height: auto; min-height: 132px; padding: 14px 14px; }
+  .tile { padding: 14px 16px; }
+  .stage { height: auto; min-height: 106px; padding: 10px 12px; }
   .tile__tag { display: none; }
 }
 
 /* 1. iMessage Hub (MCP) Stage */
 .imsg-flow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(36px, 88px) minmax(0, 1fr) minmax(36px, 88px) minmax(0, 1fr);
-  align-items: center; justify-items: center; gap: 6px; width: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(30px, 76px) minmax(0, 1fr) minmax(30px, 76px) minmax(0, 1fr);
+  align-items: center; justify-items: center; gap: 4px; width: 100%;
 }
 .imsg-node {
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
   will-change: transform, opacity;
 }
 .imsg-node__label {
-  font-size: 12.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink);
+  font-size: 11.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink);
   white-space: nowrap;
 }
 .imsg-appgrid {
-  display: grid; grid-template-columns: repeat(2, 26px); gap: 4px;
-  padding: 4px; border-radius: 12px;
+  display: grid; grid-template-columns: repeat(2, 22px); gap: 3px;
+  padding: 3px; border-radius: 10px;
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line);
 }
 .imsg-app {
-  width: 26px; height: 26px; border-radius: 7px;
+  width: 22px; height: 22px; border-radius: 6px;
   display: grid; place-items: center;
-  box-shadow: 0 3px 8px -3px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.22);
 }
+.imsg-app svg { width: 15px; height: 15px; }
 .imsg-app--claude { background: linear-gradient(180deg, #e88662, #c66242); }
 .imsg-app--gemini { background: linear-gradient(180deg, #4c94ff, #9060f6); }
 .imsg-app--chatgpt { background: linear-gradient(180deg, #18be92, #0e906e); }
@@ -533,8 +564,9 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 .imsg-hub-icon, .imsg-green-icon {
   position: relative; display: grid; place-items: center;
-  filter: drop-shadow(0 6px 12px rgba(24, 34, 58, 0.14));
+  filter: drop-shadow(0 5px 10px rgba(24, 34, 58, 0.14));
 }
+.imsg-hub-icon svg, .imsg-green-icon svg { width: 42px; height: 42px; }
 .imsg-247 {
   position: absolute; right: -8px; bottom: -4px;
   padding: 2px 6px; border-radius: 999px;
@@ -613,7 +645,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 /* 3. family-mcp Live Signal Fan-Out Stage */
 .stage--protocol { align-items: center; }
-.proto-svg { width: 100%; max-width: 480px; height: 112px; overflow: visible; }
+.proto-svg { width: 100%; max-width: 440px; height: 92px; overflow: visible; }
 .proto-track { stroke: rgba(29, 29, 31, 0.14); stroke-width: 1.8; }
 .proto-pulse {
   stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round;
@@ -626,35 +658,35 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 @keyframes protoFlow { to { stroke-dashoffset: 0; } }
 
 /* 4. School Grade Agent Score Climb Stage */
-.stage--grade { gap: 12px; justify-content: space-between; }
+.stage--grade { gap: 6px; justify-content: space-between; }
 .grade-nums { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
-.grade-old { font-size: 20px; font-weight: 500; color: var(--muted); text-decoration: line-through; }
-.grade-arrow { font-size: 15px; color: var(--muted); }
-.grade-new { font-size: 32px; font-weight: 600; letter-spacing: -0.03em; color: var(--green); line-height: 1; }
-.grade-sub { margin-left: auto; font-size: 12.5px; color: var(--muted); font-weight: 500; }
-.grade-svg { width: 100%; height: 46px; overflow: visible; }
+.grade-old { font-size: 18px; font-weight: 500; color: var(--muted); text-decoration: line-through; }
+.grade-arrow { font-size: 14px; color: var(--muted); }
+.grade-new { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--green); line-height: 1; }
+.grade-sub { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 500; }
+.grade-svg { width: 100%; height: 38px; overflow: visible; }
 .grade-line { stroke: var(--green-bright); stroke-width: 2.8; stroke-linecap: round; }
 
 /* 5. Scroll-Scrubbed 15-Year Health Curve Stage */
-.stage--health { gap: 4px; justify-content: space-between; }
-.health-svg { width: 100%; height: 92px; overflow: visible; }
+.stage--health { gap: 2px; justify-content: space-between; }
+.health-svg { width: 100%; height: 74px; overflow: visible; }
 .health-line-past { stroke: var(--chart-muted); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .health-line-drop { stroke: var(--green); stroke-width: 3.3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .health-dot { fill: var(--green); }
-.health-years { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--muted); }
+.health-years { display: flex; justify-content: space-between; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--muted); }
 
 /* 6. Kids AI & Off the Clock Uniform Photo Stage */
-.stage--dad { padding: 12px; }
+.stage--dad { padding: 9px; }
 .dad-photos {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; height: 100%;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; height: 100%;
 }
 .dad-photos img {
-  width: 100%; height: 122px; object-fit: cover; border-radius: 10px;
+  width: 100%; height: 94px; object-fit: cover; border-radius: 9px;
   outline: 1px solid rgba(0, 0, 0, 0.08); outline-offset: -1px;
   will-change: transform;
 }
 @media (max-width: 560px) {
-  .dad-photos img { height: 84px; }
+  .dad-photos img { height: 78px; }
 }
 
 /* Visible Named Tech Stack (Claude, Gemini, Snowflake, etc.) */

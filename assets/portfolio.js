@@ -492,31 +492,155 @@ const init = () => {
     }
   }
 
-  // 3. Spring-Smoothed 2-Layer 3D Portrait Parallax (gsap.quickTo)
+  // 3. Live Cursor-Tracking Eyes, Natural Blinking, 3D Parallax & Playful Silly Faces
   const avatarCard = document.getElementById('avatar-card');
   const avatarStage = document.getElementById('avatar-stage');
   const avatarBust = document.getElementById('avatar-bust');
-  if (avatarCard && avatarStage && finePointer && !reduced && hasGsap) {
-    const rxTo = window.gsap.quickTo(avatarStage, 'rotationX', { duration: 0.42, ease: 'power3.out' });
-    const ryTo = window.gsap.quickTo(avatarStage, 'rotationY', { duration: 0.42, ease: 'power3.out' });
-    const bxTo = avatarBust ? window.gsap.quickTo(avatarBust, 'x', { duration: 0.38, ease: 'power3.out' }) : null;
-    const byTo = avatarBust ? window.gsap.quickTo(avatarBust, 'y', { duration: 0.38, ease: 'power3.out' }) : null;
+  const eyeIrisL = document.getElementById('eye-iris-l');
+  const eyeIrisR = document.getElementById('eye-iris-r');
+  if (avatarCard && avatarStage) {
+    const FACES = ['wink', 'silly', 'wow'];
+    let faceIdx = 0;
+    let resetTimer = null;
+    let lastFaceSwitch = 0;
+    let wiggleScore = 0;
+    let lastPtrX = 0;
+    let lastPtrT = 0;
+    let lastDir = 0;
 
-    avatarCard.addEventListener('pointermove', (e) => {
-      const r = avatarCard.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      rxTo(-py * 15);
-      ryTo(px * 15);
-      bxTo?.(px * 11);
-      byTo?.(py * 9 - 2);
+    const setFace = (name, holdMs = 1350, pop = true) => {
+      if (avatarCard.dataset.face === name && name !== 'base') {
+        clearTimeout(resetTimer);
+        if (holdMs > 0) resetTimer = setTimeout(() => setFace('base', 0, false), holdMs);
+        return;
+      }
+      avatarCard.dataset.face = name;
+      clearTimeout(resetTimer);
+      if (pop && hasGsap && !reduced) {
+        const tilt = name === 'silly' ? -4.5 : name === 'wink' ? 3.5 : 0;
+        window.gsap.fromTo(
+          avatarStage,
+          { scale: 1.06, rotationZ: tilt },
+          { scale: 1, rotationZ: 0, duration: 0.42, ease: 'back.out(2.2)', overwrite: 'auto' }
+        );
+      }
+      if (name !== 'base' && holdMs > 0) {
+        resetTimer = setTimeout(() => setFace('base', 0, false), holdMs);
+      }
+    };
+
+    // Click or tap portrait (works on iPhone AND desktop) to cycle cheeky silly faces
+    const cycleFace = () => {
+      const next = FACES[faceIdx % FACES.length];
+      faceIdx += 1;
+      setFace(next, 1700, true);
+    };
+    avatarCard.addEventListener('click', cycleFace);
+    avatarCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cycleFace();
+      }
     });
-    avatarCard.addEventListener('pointerleave', () => {
-      rxTo(0);
-      ryTo(0);
-      bxTo?.(0);
-      byTo?.(0);
-    });
+
+    if (!reduced) {
+      // Organic natural blink every 3.4 - 5.6s while on base face
+      const scheduleBlink = () => {
+        setTimeout(() => {
+          if (avatarCard.dataset.face === 'base' && !document.hidden) {
+            avatarCard.classList.add('is-blinking');
+            setTimeout(() => avatarCard.classList.remove('is-blinking'), 145);
+          }
+          scheduleBlink();
+        }, 3400 + Math.random() * 2200);
+      };
+      scheduleBlink();
+    }
+
+    if (finePointer && !reduced && hasGsap) {
+      const rxTo = window.gsap.quickTo(avatarStage, 'rotationX', { duration: 0.36, ease: 'power3.out' });
+      const ryTo = window.gsap.quickTo(avatarStage, 'rotationY', { duration: 0.36, ease: 'power3.out' });
+      const bxTo = avatarBust ? window.gsap.quickTo(avatarBust, 'x', { duration: 0.32, ease: 'power3.out' }) : null;
+      const byTo = avatarBust ? window.gsap.quickTo(avatarBust, 'y', { duration: 0.32, ease: 'power3.out' }) : null;
+      const eyeLX = eyeIrisL ? window.gsap.quickTo(eyeIrisL, 'x', { duration: 0.16, ease: 'power2.out' }) : null;
+      const eyeLY = eyeIrisL ? window.gsap.quickTo(eyeIrisL, 'y', { duration: 0.16, ease: 'power2.out' }) : null;
+      const eyeRX = eyeIrisR ? window.gsap.quickTo(eyeIrisR, 'x', { duration: 0.16, ease: 'power2.out' }) : null;
+      const eyeRY = eyeIrisR ? window.gsap.quickTo(eyeIrisR, 'y', { duration: 0.16, ease: 'power2.out' }) : null;
+
+      window.addEventListener('pointermove', (e) => {
+        const r = avatarCard.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > window.innerHeight + 120) return;
+
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height * 0.48;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const dist = Math.hypot(dx, dy);
+
+        // 1. Live ocular eye tracking (follows cursor anywhere across the page!)
+        const angle = Math.atan2(dy, dx);
+        const pull = Math.min(1, dist / 260);
+        const ex = Math.cos(angle) * 11 * pull;
+        const ey = Math.sin(angle) * 4.8 * pull;
+        eyeLX?.(ex);
+        eyeLY?.(ey);
+        eyeRX?.(ex);
+        eyeRY?.(ey);
+
+        // 2. Smooth 3D head parallax toward cursor
+        const headPull = Math.min(1, dist / 420);
+        const nx = Math.max(-1, Math.min(1, dx / 360));
+        const ny = Math.max(-1, Math.min(1, dy / 320));
+        rxTo(-ny * 14 * headPull);
+        ryTo(nx * 16 * headPull);
+        bxTo?.(nx * 9 * headPull);
+        byTo?.(ny * 7 * headPull);
+
+        // 3. Playful silly faces as the mouse moves around or wiggles near the portrait!
+        const now = performance.now();
+        const dt = Math.max(8, now - lastPtrT);
+        const vx = (e.clientX - lastPtrX) / dt;
+        const dir = Math.sign(vx);
+        if (Math.abs(vx) > 0.7 && dir !== 0 && dir !== lastDir && dist < 340) {
+          wiggleScore += 1;
+        } else if (now - lastPtrT > 260) {
+          wiggleScore = 0;
+        }
+        lastDir = dir || lastDir;
+        lastPtrX = e.clientX;
+        lastPtrT = now;
+
+        // Fast wiggle anywhere near hero -> goofy tongue-out silly face!
+        if (wiggleScore >= 2 && now - lastFaceSwitch > 550) {
+          wiggleScore = 0;
+          lastFaceSwitch = now;
+          setFace('silly', 1450, true);
+          return;
+        }
+
+        // Hovering close around his portrait triggers zone-based silly faces smoothly
+        if (dist < 108 && now - lastFaceSwitch > 650) {
+          lastFaceSwitch = now;
+          if (dy < -24) {
+            setFace('wow', 1200, true);
+          } else if (Math.abs(dx) > 36) {
+            setFace('wink', 1200, true);
+          } else {
+            setFace('silly', 1350, true);
+          }
+        }
+      }, { passive: true });
+
+      // Hovering the iOS contact icons gives a cheeky approving wink!
+      document.querySelectorAll('.ios-app').forEach((app) => {
+        app.addEventListener('pointerenter', () => setFace('wink', 1100, true));
+      });
+
+      document.addEventListener('pointerleave', () => {
+        rxTo(0); ryTo(0); bxTo?.(0); byTo?.(0);
+        eyeLX?.(0); eyeLY?.(0); eyeRX?.(0); eyeRY?.(0);
+      });
+    }
   }
 
   // 3. Scroll Progress Bar + Viewport-Aware Loop Gating

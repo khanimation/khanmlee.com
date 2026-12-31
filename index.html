@@ -32,20 +32,78 @@
   <!-- Centered Apple Hero + Spatial 3D Top Portrait + Authentic iOS Contact Icons -->
   <section class="hero" id="top" aria-labelledby="hero-h">
     <div class="wrap hero__stack">
-      <!-- Signature Centered Top Portrait -->
-      <div class="avatar-wrap" id="avatar-card" data-hero-in>
+      <!-- Signature Centered Top Portrait: Live Eye Tracking + Playful Silly Faces -->
+      <div class="avatar-wrap" id="avatar-card" data-hero-in data-face="base" role="button" tabindex="0" aria-label="Interactive portrait of Khan Lee — move cursor or tap for silly faces">
         <div class="avatar-stage" id="avatar-stage">
           <div class="avatar-ring" aria-hidden="true"></div>
           <div class="avatar-orb" id="avatar-orb" aria-hidden="true"></div>
-          <img
-            class="avatar-bust"
-            id="avatar-bust"
-            src="images/khan-emoji-bust.png"
-            width="800"
-            height="800"
-            fetchpriority="high"
-            alt="Realistic 3D emoji portrait of Khan Lee smiling in a maroon collared shirt"
-          >
+          <div class="avatar-bust-wrap" id="avatar-bust">
+            <img
+              class="avatar-face avatar-face--base"
+              src="images/khan-emoji-bust.png"
+              width="800"
+              height="800"
+              fetchpriority="high"
+              alt="Realistic 3D emoji portrait of Khan Lee smiling in a maroon collared shirt"
+            >
+            <!-- Sub-pixel fitted live cursor-tracking eyes + natural blink (active on base smile) -->
+            <svg class="avatar-eyes" id="avatar-eyes" viewBox="0 0 800 800" aria-hidden="true">
+              <defs>
+                <clipPath id="eye-clip-l">
+                  <path d="M286 391 C300 368, 340 366, 355 397 Q322 393, 286 391 Z"/>
+                </clipPath>
+                <clipPath id="eye-clip-r">
+                  <path d="M445 397 C460 366, 500 368, 514 391 Q478 393, 445 397 Z"/>
+                </clipPath>
+                <linearGradient id="sclera-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c9b4a8"/>
+                  <stop offset="28%" stop-color="#efe8e4"/>
+                  <stop offset="100%" stop-color="#e5dad4"/>
+                </linearGradient>
+                <radialGradient id="iris-grad" cx="48%" cy="48%" r="52%">
+                  <stop offset="0%" stop-color="#170c07"/>
+                  <stop offset="48%" stop-color="#28140b"/>
+                  <stop offset="84%" stop-color="#432416"/>
+                  <stop offset="100%" stop-color="#1f0f08"/>
+                </radialGradient>
+                <linearGradient id="lid-skin" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#dfab8a"/>
+                  <stop offset="85%" stop-color="#cf9472"/>
+                  <stop offset="100%" stop-color="#2b1710"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Left Eye (viewer's left) -->
+              <g clip-path="url(#eye-clip-l)">
+                <rect x="282" y="364" width="76" height="38" fill="url(#sclera-grad)"/>
+                <g class="eye-iris" id="eye-iris-l">
+                  <circle cx="326" cy="384" r="18.2" fill="url(#iris-grad)"/>
+                  <circle cx="326" cy="384" r="9.6" fill="#0d0705"/>
+                  <circle cx="333" cy="378" r="4.1" fill="#edf2f7" fill-opacity="0.92"/>
+                  <circle cx="320" cy="388" r="1.5" fill="#ffffff" fill-opacity="0.45"/>
+                </g>
+                <path d="M284 391 C299 367, 341 365, 356 397" fill="none" stroke="#1e100a" stroke-width="5.2" stroke-linecap="round"/>
+                <rect class="eye-lid" x="282" y="362" width="76" height="40" fill="url(#lid-skin)"/>
+              </g>
+
+              <!-- Right Eye (viewer's right) -->
+              <g clip-path="url(#eye-clip-r)">
+                <rect x="442" y="364" width="76" height="38" fill="url(#sclera-grad)"/>
+                <g class="eye-iris" id="eye-iris-r">
+                  <circle cx="474" cy="384" r="18.2" fill="url(#iris-grad)"/>
+                  <circle cx="474" cy="384" r="9.6" fill="#0d0705"/>
+                  <circle cx="480" cy="378" r="4.1" fill="#edf2f7" fill-opacity="0.92"/>
+                  <circle cx="468" cy="388" r="1.5" fill="#ffffff" fill-opacity="0.45"/>
+                </g>
+                <path d="M444 397 C459 365, 501 367, 516 391" fill="none" stroke="#1e100a" stroke-width="5.2" stroke-linecap="round"/>
+                <rect class="eye-lid" x="442" y="362" width="76" height="40" fill="url(#lid-skin)"/>
+              </g>
+            </svg>
+
+            <img class="avatar-face avatar-face--wink" src="images/khan-face-wink.png" width="640" height="640" decoding="async" alt="">
+            <img class="avatar-face avatar-face--silly" src="images/khan-face-silly.png" width="640" height="640" decoding="async" alt="">
+            <img class="avatar-face avatar-face--wow" src="images/khan-face-wow.png" width="640" height="640" decoding="async" alt="">
+          </div>
         </div>
       </div>
 
@@ -473,7 +531,7 @@
           <div class="tile__top">
             <div class="tile__head">
               <h3 class="tile__title">iMessage Hub</h3>
-              <p class="tile__desc">24/7 local macOS iMessage MCP server — ~$0.05/mo on Gemini or $0 on Ollama</p>
+              <p class="tile__desc">24/7 local macOS iMessage MCP server — ~$0.05/mo or $0 local</p>
             </div>
             <div class="tile__right">
               <span class="tile__tag">19 MCP tools</span>
